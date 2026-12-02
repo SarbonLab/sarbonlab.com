@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Bra Masters BMW — автосервис BMW в Алматы на Рыскулова, 61/6</title>
+<meta name="description" content="Автосервис только для BMW: диагностика, двигатель, ходовая, пневмоподвеска, выхлоп, запчасти. Алматы, проспект Рыскулова, 61/6. Пн–Сб с 9:30 до 19:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F1EC; --ink:#0D0D0F; --blue:#1B49B8; --muted:#5A5A5F;
+  --line:rgba(13,13,15,.18); --line-inv:rgba(243,241,236,.22);
+  --m1:#5EB6E4; --m2:#1B2F7C; --m3:#D9261C;
+  --disp:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
+  --text:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--text);padding-bottom:72px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{padding-inline:var(--pad);max-width:1480px;margin-inline:auto}
+
+/* черновик */
+.draft{font-size:13.5px;line-height:1.4;padding:9px var(--pad);border-bottom:1px dashed var(--ink);background:#E9E6DE}
+.draft b{font-weight:600}
+
+/* шапка */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px solid var(--ink)}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none}
+.stripes{display:flex;gap:2px;transform:skewX(-14deg)}
+.stripes i{display:block;width:6px;height:26px}
+.stripes i:nth-child(1){background:var(--m1)}.stripes i:nth-child(2){background:var(--m2)}.stripes i:nth-child(3){background:var(--m3)}
+.mark b{font:800 28px/0.9 var(--disp);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
+.mark .sub{display:none;font-size:13px;color:var(--muted);line-height:1.2;border-left:1px solid var(--line);padding-left:10px}
+.top-r{display:flex;align-items:center;gap:18px;font-size:14px;min-width:0}
+.status{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#1E9E4A;flex:none}
+.status .l{display:none}
+.status[data-s="lunch"]::before{background:#D99A1C}
+.status[data-s="closed"]::before{background:var(--m3)}
+.tel{font-weight:600;text-decoration:none;white-space:nowrap;display:none}
+
+/* первый экран */
+.hero{display:grid;grid-template-columns:1fr;gap:22px;padding-block:26px 0}
+h1{margin:0;font:900 clamp(104px,33vw,330px)/.8 var(--disp);letter-spacing:-.012em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:clamp(18px,2.1vw,23px);line-height:1.38;max-width:30em;margin:0}
+.lead b{font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;font:600 17px/1 var(--text);text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.shot{position:relative;margin:0 calc(var(--pad)*-1)}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 62%}
+.shot figcaption{position:absolute;right:0;bottom:0;background:var(--paper);font-size:12.5px;padding:6px 10px;color:var(--muted)}
+.stamp{position:absolute;right:var(--pad);top:-66px;width:124px;height:124px;transform:rotate(-13deg);color:var(--blue);pointer-events:none}
+.stamp text{font:600 10.4px var(--text);letter-spacing:.14em;text-transform:uppercase;fill:currentColor}
+.stamp .n{font:900 46px/1 var(--disp);letter-spacing:0}
+.stamp circle{fill:var(--paper);stroke:currentColor;stroke-width:1.6}
+.stamp .in{fill:none;stroke-width:1}
+
+/* общие заголовки секций */
+.sec{padding-block:clamp(54px,8vw,120px) 0}
+.sec-h{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:clamp(20px,3vw,40px)}
+.sec-h i{font:700 22px/1 var(--disp);font-style:normal;color:var(--muted)}
+h2{margin:0;font:800 clamp(46px,7.4vw,104px)/.88 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+
+/* заказ-наряд */
+.order{background:var(--ink);color:var(--paper);margin-top:clamp(54px,8vw,120px)}
+.order .wrap{padding-block:clamp(34px,5vw,72px);display:grid;gap:26px}
+.order h2{font-size:clamp(46px,7.4vw,104px)}
+.order p{margin:10px 0 0;max-width:28em;color:rgba(243,241,236,.78)}
+.form{display:grid;gap:0;border-top:1px solid var(--line-inv)}
+.f{display:grid;grid-template-columns:1fr;gap:4px;padding:14px 0;border-bottom:1px solid var(--line-inv)}
+.f label{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:rgba(243,241,236,.62)}
+.f input,.f textarea{width:100%;background:transparent;border:0;color:var(--paper);font:500 21px/1.3 var(--text);padding:2px 0;resize:none;border-radius:0}
+.f input::placeholder,.f textarea::placeholder{color:rgba(243,241,236,.34)}
+.f input:focus,.f textarea:focus{outline:none}
+.f:focus-within{border-bottom-color:var(--m1)}
+.send{margin-top:20px;width:100%;min-height:62px;border:0;background:var(--paper);color:var(--ink);font:800 30px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;cursor:pointer;transition:background .15s}
+.send:hover{background:var(--m1)}
+.note{font-size:14px;color:rgba(243,241,236,.6);margin:12px 0 0}
+
+/* услуги */
+.svc{display:grid;gap:28px}
+.rows{list-style:none;margin:0;padding:0;counter-reset:r}
+.rows li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;column-gap:10px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rows li::before{content:counter(r,decimal-leading-zero);font:700 20px/1.25 var(--disp);color:var(--blue)}
+.rows h3{margin:0;font:800 clamp(34px,4.6vw,56px)/.92 var(--disp);text-transform:uppercase}
+.rows p{grid-column:2;margin:6px 0 0;color:var(--muted);font-size:16px;line-height:1.4}
+.svc-ph{position:relative;margin:0}
+.svc-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:40% 50%}
+.svc-ph figcaption{font-size:12.5px;color:var(--muted);padding-top:8px}
+
+/* рейтинг */
+.rate{display:grid;gap:8px;align-items:end}
+.rate .big{font:900 clamp(190px,46vw,460px)/.74 var(--disp);letter-spacing:-.03em;color:var(--blue);margin-left:-.03em}
+.rate p{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.4;max-width:22em}
+.rate a.btn{margin-top:18px}
+
+/* цех */
+.shop{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:none}
+.shop::-webkit-scrollbar{display:none}
+.shop img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center}
+.src{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+
+/* контакты */
+.find{display:grid;gap:30px}
+.addr{font:800 clamp(38px,5.6vw,74px)/.92 var(--disp);text-transform:uppercase;margin:0}
+.addr small{display:block;font:400 17px/1.45 var(--text);text-transform:none;color:var(--muted);margin-top:10px}
+.hours{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{font-weight:600}
+.hours tr.today td:first-child::after{content:"сегодня";margin-left:10px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--paper);background:var(--blue);padding:2px 7px}
+.hours .off{color:var(--muted)}
+.meta{margin:0;display:grid;gap:14px}
+.meta div{display:grid;gap:2px}
+.meta dt{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.meta dd{margin:0;font-size:18px}
+.meta a{text-decoration-thickness:1px;text-underline-offset:3px}
+.map{border:1px solid var(--ink);min-height:320px;background:#E2DFD6;position:relative;overflow:hidden}
+.map iframe{display:block;width:100%!important;height:360px!important;border:0}
+
+footer{margin-top:clamp(54px,8vw,120px);border-top:1px solid var(--ink);padding-block:18px 26px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+
+/* панель действий на телефоне */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1.25fr 1fr 1fr;background:var(--ink);border-top:3px solid;border-image:linear-gradient(90deg,var(--m1) 0 33.3%,var(--m2) 33.3% 66.6%,var(--m3) 66.6%) 1}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:60px;color:var(--paper);text-decoration:none;font:800 23px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase;border-left:1px solid var(--line-inv)}
+.bar a:first-child{border-left:0;background:var(--paper);color:var(--ink)}
+
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  .mark .sub,.tel{display:block}
+  .status .l{display:inline}.status .sh{display:none}
+  .hero{grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:0;padding-block:30px 0;align-items:start}
+  .hero-t{grid-column:1/9;grid-row:1;position:relative;z-index:1;padding-top:6px}
+  h1{font-size:min(19.4vw,292px)}
+  .lead{margin-top:26px}
+  .shot{grid-column:8/13;grid-row:1;margin:0 calc(var(--pad)*-1) 0 0}
+  .shot img{aspect-ratio:4/5;max-height:calc(100vh - 150px);min-height:480px;width:100%;object-position:50% 70%}
+  .stamp{right:auto;left:-86px;top:auto;bottom:44px;width:172px;height:172px}
+  .order .wrap{grid-template-columns:5fr 7fr;column-gap:64px;align-items:start}
+  .form{grid-template-columns:2fr 1fr}
+  .f.wide{grid-column:1/-1}
+  .f:nth-child(1){padding-right:24px}
+  .f:nth-child(2){padding-left:24px;border-left:1px solid var(--line-inv)}
+  .send{grid-column:1/-1}
+  .svc{grid-template-columns:7fr 5fr;column-gap:64px;align-items:start}
+  .svc-ph{position:sticky;top:24px}
+  .rows li{grid-template-columns:54px 1fr 1fr;align-items:baseline;padding:18px 0}
+  .rows p{grid-column:3;margin:0}
+  .rate{grid-template-columns:auto 1fr;column-gap:48px}
+  .rate .txt{padding-bottom:26px}
+  .shop{grid-auto-flow:row;grid-template-columns:5fr 4fr 3fr;grid-auto-columns:auto;overflow:visible;margin-inline:0;padding-inline:0}
+  .shop img{aspect-ratio:auto;height:340px}
+  .shop img:nth-child(4){grid-column:1/2;height:300px}
+  .shop img:nth-child(5){grid-column:2/4;height:300px}
+  .find{grid-template-columns:6fr 6fr;column-gap:64px;align-items:start}
+  .map{grid-column:1/-1}
+  .map iframe{height:440px!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="draft"><b>Черновик сайта для Bra Masters BMW.</b> Данные и фото взяты из вашей карточки в 2ГИС. Услуги, цены и снимки поправим по вашим словам.</div>
+
+<header class="wrap">
+  <div class="top">
+    <a class="mark" href="#top" aria-label="Bra Masters BMW">
+      <span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+      <b>Bra Masters</b>
+      <span class="sub">BMW-сервис<br>Алматы</span>
+    </a>
+    <div class="top-r">
+      <span class="status" id="status" data-s="open">Пн–Сб с 9:30 до 19:00</span>
+      <a class="tel" href="tel:+77074805868">+7 707 480-58-68</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-t">
+      <h1>Только <em>BMW.</em></h1>
+      <p class="lead"><b>Автосервис на Рыскулова, 61/6.</b> Двигатель, ходовая, пневмоподвеска, выхлоп, диагностика, запчасти. Другие марки не берём.</p>
+      <div class="acts">
+        <a class="btn" href="#order">Записаться в WhatsApp</a>
+        <a class="btn ghost" href="tel:+77074805868">+7 707 480-58-68</a>
+      </div>
+    </div>
+    <figure class="shot">
+      <img src="https://i0.photo.2gis.com/images/branch/0/30258560107943654_190f.jpg" alt="BMW с открытым капотом в цехе Bra Masters" fetchpriority="high" referrerpolicy="no-referrer">
+      <svg class="stamp" viewBox="0 0 160 160" aria-hidden="true">
+        <defs><path id="c" d="M80,80 m-61,0 a61,61 0 1,1 122,0 a61,61 0 1,1 -122,0"/></defs>
+        <circle cx="80" cy="80" r="77"/><circle class="in" cx="80" cy="80" r="46" stroke="currentColor"/>
+        <text><textPath href="#c" startOffset="0">рейтинг в 2ГИС · 277 оценок · подтверждён ·</textPath></text>
+        <text class="n" x="80" y="97" text-anchor="middle">4,8</text>
+      </svg>
+      <figcaption>Фото из карточки 2ГИС</figcaption>
+    </figure>
+  </section>
+</div>
+
+<section class="order" id="order">
+  <div class="wrap">
+    <div>
+      <h2>Заказ-наряд</h2>
+      <p>Опишите машину и что беспокоит. Сообщение откроется в WhatsApp, ответим в рабочее время: когда принять и что понадобится.</p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="f"><label for="m">Модель и кузов</label><input id="m" name="m" autocomplete="off" placeholder="530i F10"></div>
+      <div class="f"><label for="y">Год</label><input id="y" name="y" inputmode="numeric" autocomplete="off" placeholder="2014"></div>
+      <div class="f wide"><label for="p">Что беспокоит</label><textarea id="p" name="p" rows="2" placeholder="Стук спереди на кочках, горит чек"></textarea></div>
+      <button class="send" type="submit">Отправить в WhatsApp</button>
+      <p class="note wide">Без регистрации и звонков. Пишете со своего номера.</p>
+    </form>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="sec" id="svc">
+    <div class="sec-h"><i>01</i><h2>Что делаем</h2></div>
+    <div class="svc">
+      <ol class="rows">
+        <li><h3>Диагностика</h3><p>Компьютерная. Вибростенд для подвески.</p></li>
+        <li><h3>Двигатель</h3><p>Бензиновые и дизельные моторы BMW.</p></li>
+        <li><h3>Ходовая</h3><p>Пневмоподвеска, стойки, проточка тормозных дисков.</p></li>
+        <li><h3>Выхлоп</h3><p>Ремонт и тюнинг выхлопной системы.</p></li>
+        <li><h3>Масло</h3><p>Аппаратная замена.</p></li>
+        <li><h3>Тюнинг</h3><p>Двигатель, выхлоп, ксенон, парктроники и камеры заднего вида.</p></li>
+        <li><h3>Запчасти</h3><p>Только BMW: двигатели, подвеска, тормоза, трансмиссия, оптика, электрика. Есть доставка.</p></li>
+      </ol>
+      <figure class="svc-ph">
+        <img src="https://i6.photo.2gis.com/images/branch/67/9429411765743118_c328.jpg" alt="Мастер работает под капотом BMW X5" loading="lazy" referrerpolicy="no-referrer">
+        <figcaption>Цех на Рыскулова, 61/6</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="rate">
+    <div class="sec-h"><i>02</i><h2>Что говорят</h2></div>
+    <div class="rate">
+      <div class="big" aria-hidden="true">4,8</div>
+      <div class="txt">
+        <p><b>4,8 из 5 в 2ГИС.</b> 277 оценок и 152 отзыва от владельцев BMW. Рейтинг подтверждён 2ГИС.</p>
+        <a class="btn ghost" href="https://2gis.kz/almaty/firm/70000001035494901/tab/reviews" target="_blank" rel="noopener">Читать отзывы в 2ГИС</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="shop">
+    <div class="sec-h"><i>03</i><h2>Цех</h2></div>
+    <div class="shop">
+      <img src="https://i4.photo.2gis.com/images/branch/67/9429411765743245_bf30.jpg" alt="BMW 5 серии в цехе" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://i0.photo.2gis.com/images/branch/67/9429411765743182_5aa0.jpg" alt="Подъёмники и двигатель на стенде" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://i8.photo.2gis.com/images/branch/0/30258560061795724_796b.jpg" alt="Тормозной диск после проточки" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://i3.photo.2gis.com/images/branch/0/30258560088181389_fa78.jpg" alt="Двигатель V8 BMW" loading="lazy" referrerpolicy="no-referrer">
+      <img src="https://i1.photo.2gis.com/images/branch/0/30258560088181365_ddae.jpg" alt="Мастера у подъёмника" loading="lazy" referrerpolicy="no-referrer">
+    </div>
+    <p class="src">Фото из карточки 2ГИС. На готовом сайте поставим ваши снимки без водяных знаков.</p>
+  </section>
+
+  <section class="sec" id="find">
+    <div class="sec-h"><i>04</i><h2>Как найти</h2></div>
+    <div class="find">
+      <div>
+        <p class="addr">Рыскулова, 61/6<small>Проспект Турара Рыскулова, Жетысуский район, Алматы</small></p>
+        <div class="acts">
+          <a class="btn" href="https://2gis.kz/almaty/directions/points/%7C76.917471%2C43.289296" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+          <a class="btn ghost" href="https://wa.me/77074805868" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <dl class="meta" style="margin-top:28px">
+          <div><dt>Телефон</dt><dd><a href="tel:+77074805868">+7 707 480-58-68</a></dd></div>
+          <div><dt>Почта</dt><dd><a href="mailto:info@bmwmaster.kz">info@bmwmaster.kz</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://instagram.com/bra_masters_almaty" target="_blank" rel="noopener">@bra_masters_almaty</a></dd></div>
+          <div><dt>Оплата</dt><dd>Карта, наличные, перевод, QR, счёт для компаний</dd></div>
+        </dl>
+      </div>
+      <table class="hours" id="hours" aria-label="Режим работы">
+        <tbody>
+          <tr data-d="1"><td>Понедельник</td><td>9:30–19:00</td></tr>
+          <tr data-d="2"><td>Вторник</td><td>9:30–19:00</td></tr>
+          <tr data-d="3"><td>Среда</td><td>9:30–19:00</td></tr>
+          <tr data-d="4"><td>Четверг</td><td>9:30–19:00</td></tr>
+          <tr data-d="5"><td>Пятница</td><td>9:30–19:00</td></tr>
+          <tr data-d="6"><td>Суббота</td><td>9:30–19:00</td></tr>
+          <tr data-d="0"><td class="off">Воскресенье</td><td class="off">выходной</td></tr>
+          <tr><td colspan="2" style="border:0;color:var(--muted);font-size:15px;text-align:left">Обед с 13:00 до 14:00</td></tr>
+        </tbody>
+      </table>
+      <div class="map" id="map"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Bra Masters BMW, автосервис. Алматы, проспект Турара Рыскулова, 61/6</span>
+    <span>Черновик сайта подготовил <a href="https://sarbonlab.kz" target="_blank" rel="noopener">SarbonLab</a></span>
+  </footer>
+</div>
+</main>
+
+<nav class="bar" aria-label="Быстрые действия">
+  <a href="#order">WhatsApp</a>
+  <a href="tel:+77074805868">Позвонить</a>
+  <a href="https://2gis.kz/almaty/directions/points/%7C76.917471%2C43.289296" target="_blank" rel="noopener">Маршрут</a>
+</nav>
+
+<script>
+(function(){
+  // Время Алматы: UTC+5
+  var now=new Date(Date.now()+5*3600*1000), d=now.getUTCDay(), m=now.getUTCHours()*60+now.getUTCMinutes();
+  var row=document.querySelector('#hours tr[data-d="'+d+'"]'); if(row) row.classList.add('today');
+  var s=document.getElementById('status'), work=d>=1&&d<=6, t, ts, st;
+  if(work&&m>=570&&m<780){st='open';t=ts='Открыто до 13:00'}
+  else if(work&&m>=780&&m<840){st='lunch';t=ts='Обед до 14:00'}
+  else if(work&&m>=840&&m<1140){st='open';t=ts='Открыто до 19:00'}
+  else{st='closed';
+    var next=(work&&m<570)?'сегодня':(d===6?'в понедельник':'завтра');
+    t='Закрыто, откроемся '+next+' в 9:30';ts='Закрыто до 9:30';}
+  s.dataset.s=st; s.innerHTML='<span class="l">'+t+'</span><span class="sh">'+ts+'</span>';
+
+  // Заказ-наряд -> WhatsApp
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target, a=['Здравствуйте! Хочу записаться в сервис.'];
+    if(f.m.value.trim()) a.push('BMW: '+f.m.value.trim()+(f.y.value.trim()?', '+f.y.value.trim()+' г.':''));
+    else if(f.y.value.trim()) a.push('Год: '+f.y.value.trim());
+    if(f.p.value.trim()) a.push('Что беспокоит: '+f.p.value.trim());
+    window.open('https://wa.me/77074805868?text='+encodeURIComponent(a.join('\n')),'_blank','noopener');
+  });
+})();
+</script>
+<script charset="utf-8" src="https://widgets.2gis.com/js/DGWidgetLoader.js"></script>
+<script charset="utf-8">
+try{
+  var holder=document.getElementById('map'), w=document.write;
+  document.write=function(h){holder.insertAdjacentHTML('beforeend',h)};
+  new DGWidgetLoader({"width":"100%","height":440,"borderColor":"#0D0D0F","pos":{"lat":43.289296,"lon":76.917471,"zoom":16},"opt":{"city":"almaty"},"org":[{"id":"70000001035494901"}]});
+  document.write=w;
+}catch(e){}
+</script>
+<noscript><p class="wrap">Карта: <a href="https://2gis.kz/almaty/firm/70000001035494901">открыть в 2ГИС</a></p></noscript>
+</body>
+</html>

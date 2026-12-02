@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Hitone — кухни и корпусная мебель на заказ в Алматы</title>
+<meta name="description" content="Hitone: кухни и корпусная мебель на заказ, своё производство в Алматы. Улица Тажибаевой, 218. Пн–Пт с 10:00 до 19:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F4EE; --ink:#1D1C1A; --soft:#6B675F; --ochre:#A97F2C; --dark:#1F1E1C;
+  --line:rgba(29,28,26,.16); --line-inv:rgba(247,244,238,.2);
+  --serif:"Cormorant Garamond","Times New Roman",serif;
+  --text:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(18px,4.4vw,64px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.55 var(--text);padding-bottom:66px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+.wrap{padding-inline:var(--pad);max-width:1440px;margin-inline:auto}
+.cap{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+
+.draft{font-size:13px;line-height:1.4;padding:9px var(--pad);background:#EAE5DB;color:#3d3a34}
+.draft b{font-weight:600}
+
+/* шапка */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.logo{font:500 30px/1 var(--serif);letter-spacing:.2em;text-transform:lowercase;text-decoration:none;padding-left:.2em}
+.nav{display:none;gap:30px;font-size:14px}
+.nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s}
+.nav a:hover{border-color:var(--ink)}
+.top-r{font-size:13.5px;color:var(--soft);white-space:nowrap}
+.top-r b{font-weight:500;color:var(--ink)}
+
+/* первый экран */
+.hero{display:grid;gap:26px;padding-block:10px 0}
+h1{margin:0;font:400 clamp(68px,21vw,176px)/.86 var(--serif);letter-spacing:-.02em}
+h1 i{font-style:italic;font-weight:400;display:block;padding-left:.42em;color:var(--ochre)}
+.lead{margin:20px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:27em}
+.cta{display:inline-flex;align-items:center;gap:14px;margin-top:24px;min-height:56px;padding:0 26px 0 28px;background:var(--ink);color:var(--paper);text-decoration:none;font:500 16px/1 var(--text);border-radius:999px;transition:background .2s}
+.cta::after{content:"";width:26px;height:1px;background:currentColor;box-shadow:none;position:relative}
+.cta:hover{background:var(--ochre)}
+.proof{display:flex;align-items:baseline;gap:14px;margin:26px 0 0;font-size:14px;color:var(--soft)}
+.proof a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px}
+.proof b{font:500 30px/1 var(--serif);margin-right:4px}
+.prints{position:relative;margin:6px calc(var(--pad)*-1) 0;padding-bottom:22%}
+.prints .a{width:100%;aspect-ratio:4/5;object-fit:cover}
+.prints .b{position:absolute;left:var(--pad);bottom:0;width:44%;aspect-ratio:3/4;object-fit:cover;border:8px solid var(--paper)}
+.prints .cap{position:absolute;right:var(--pad);bottom:6%;text-align:right}
+
+/* секции */
+.sec{padding-top:clamp(64px,9vw,140px)}
+.sec-h{display:grid;gap:10px;margin-bottom:clamp(24px,3.4vw,48px)}
+h2{margin:0;font:400 clamp(44px,6.6vw,92px)/.94 var(--serif);letter-spacing:-.015em}
+h2 i{font-style:italic;color:var(--ochre)}
+.sec-h p{margin:0;max-width:30em;color:var(--soft)}
+
+/* лента проектов */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 6px;margin-inline:calc(var(--pad)*-1);scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.strip figure{margin:0;scroll-snap-align:start;scroll-margin-left:var(--pad)}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.strip figcaption{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1px solid var(--ink);margin-top:10px}
+.strip figcaption b{font:italic 400 26px/1 var(--serif)}
+.hint{margin:16px 0 0;font-size:13px;color:var(--soft)}
+
+/* что делаем */
+.what{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.what li{display:grid;gap:6px;padding:22px 0;border-bottom:1px solid var(--line)}
+.what h3{margin:0;font:400 clamp(34px,4.4vw,58px)/1 var(--serif)}
+.what p{margin:0;color:var(--soft);max-width:34em}
+
+/* расчёт */
+.calc{background:var(--dark);color:var(--paper);margin-top:clamp(64px,9vw,140px)}
+.calc .wrap{padding-block:clamp(44px,6vw,96px);display:grid;gap:30px}
+.calc h2 i{color:#D2A95A}
+.calc .sec-h p{color:rgba(247,244,238,.68)}
+.calc .cap{color:rgba(247,244,238,.55)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--line-inv);border-radius:999px;font-size:15.5px;transition:background .15s,color .15s,border-color .15s}
+.chips input:checked+span{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.chips input:focus-visible+span{outline:2px solid #D2A95A;outline-offset:3px}
+.fld{display:grid;gap:8px;margin-top:26px}
+.fld input{background:transparent;border:0;border-bottom:1px solid var(--line-inv);color:var(--paper);font:400 30px/1.2 var(--serif);padding:4px 0 10px;border-radius:0;width:100%}
+.fld input::placeholder{color:rgba(247,244,238,.3);font-style:italic}
+.fld input:focus{outline:none;border-bottom-color:#D2A95A}
+.calc button{margin-top:30px;min-height:58px;padding:0 30px;border:0;border-radius:999px;background:#D2A95A;color:var(--dark);font:600 16px/1 var(--text);cursor:pointer;transition:background .2s}
+.calc button:hover{background:var(--paper)}
+.calc small{display:block;margin-top:14px;font-size:13px;color:rgba(247,244,238,.55)}
+
+/* отзывы */
+.rate{display:grid;gap:18px}
+.rate .n{font:400 clamp(150px,34vw,360px)/.78 var(--serif);letter-spacing:-.04em;padding-bottom:.14em}
+.rate .n sup{font-size:.2em;letter-spacing:0;vertical-align:top;position:relative;top:.5em;margin-left:.3em;color:var(--soft);font-family:var(--text)}
+.rate p{margin:0;font-size:clamp(17px,1.7vw,20px);max-width:24em}
+.link{display:inline-block;margin-top:16px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.link:hover{color:var(--ochre);border-color:var(--ochre)}
+
+/* контакты */
+.find{display:grid;gap:34px}
+.addr{font:400 clamp(34px,4.6vw,62px)/1.02 var(--serif);margin:0}
+.addr small{display:block;font:400 15.5px/1.5 var(--text);color:var(--soft);margin-top:12px}
+.list{margin:26px 0 0;display:grid;gap:16px}
+.list div{display:grid;gap:3px}
+.list dd{margin:0;font-size:17px}
+.list a{text-decoration:none;border-bottom:1px solid var(--line)}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:11px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right}
+.hours tr:first-child td{border-top:1px solid var(--ink)}
+.hours .off td{color:var(--soft)}
+.hours .today td{font-weight:600}
+.hours .today td:first-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ochre);margin-right:10px;vertical-align:middle}
+.map{min-height:320px;background:#E6E1D6;overflow:hidden}
+.map iframe{display:block;width:100%!important;height:360px!important;border:0}
+
+footer{margin-top:clamp(64px,9vw,140px);border-top:1px solid var(--line);padding-block:20px 28px;font-size:13.5px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+
+.bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:20;display:grid;grid-template-columns:1.3fr 1fr 1fr;background:var(--ink);border-radius:999px;padding:5px;box-shadow:0 8px 30px rgba(0,0,0,.22)}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:46px;color:var(--paper);text-decoration:none;font:500 14.5px/1 var(--text);border-radius:999px}
+.bar a:first-child{background:#D2A95A;color:var(--dark)}
+
+@media (min-width:820px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  .nav{display:flex}
+  .hero{grid-template-columns:repeat(12,1fr);column-gap:28px;align-items:center;padding-block:20px 0}
+  .hero-t{grid-column:1/7}
+  .prints{grid-column:7/13;margin:0 calc(var(--pad)*-1) 0 0;padding-bottom:0;padding-left:16%}
+  .prints .a{aspect-ratio:4/5;max-height:calc(100vh - 150px);width:100%}
+  .prints .b{left:0;bottom:8%;width:38%;border-width:10px}
+  .prints .cap{right:var(--pad);bottom:-26px}
+  .sec-h{grid-template-columns:7fr 5fr;align-items:end;column-gap:48px}
+  .strip{grid-auto-columns:27%;gap:18px}
+  .what li{grid-template-columns:5fr 7fr;align-items:baseline;column-gap:48px;padding:26px 0}
+  .calc .wrap{grid-template-columns:5fr 7fr;column-gap:80px;align-items:start}
+  .calc .sec-h{grid-template-columns:1fr;margin:0}
+  .fld-row{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+  .rate{grid-template-columns:auto 1fr;column-gap:64px;align-items:end}
+  .rate .t{padding-bottom:30px}
+  .find{grid-template-columns:1fr 1fr;column-gap:80px;align-items:start}
+  .map{grid-column:1/-1}
+  .map iframe{height:440px!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="draft"><b>Черновик сайта для Hitone.</b> Данные и фото взяты из вашей карточки в 2ГИС. Подписи к проектам, цены и сроки впишем с ваших слов.</div>
+
+<header class="wrap top">
+  <a class="logo" href="#top">hitone</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#projects">Проекты</a><a href="#what">Что делаем</a><a href="#calc">Расчёт</a><a href="#find">Контакты</a>
+  </nav>
+  <div class="top-r"><span id="status">Пн–Пт 10:00–19:00</span></div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-t">
+      <p class="cap">Алматы · своё производство</p>
+      <h1>Кухни <i>на заказ</i></h1>
+      <p class="lead">Кухни и корпусная мебель по вашим размерам. Делаем на своём производстве в Алматы и привозим сами.</p>
+      <a class="cta" href="#calc">Рассчитать кухню</a>
+      <p class="proof"><a href="#rate"><b>4,9</b> в 2ГИС</a><span>59 оценок клиентов</span></p>
+    </div>
+    <div class="prints">
+      <img class="a" src="https://i6.photo.2gis.com/images/branch/0/30258560102248369_80e9.jpg" alt="Кухня-гостиная с тёмными фасадами и подсветкой" fetchpriority="high" referrerpolicy="no-referrer">
+      <img class="b" src="https://i0.photo.2gis.com/images/branch/0/30258560102248403_18b4.jpg" alt="Светлая кухня с островом" loading="lazy" referrerpolicy="no-referrer">
+      <span class="cap">Фото из карточки 2ГИС</span>
+    </div>
+  </section>
+
+  <section class="sec" id="projects">
+    <div class="sec-h">
+      <h2>Что уже <i>стоит</i> у клиентов</h2>
+      <p>Тёмные и светлые, с островом и без. Листайте.</p>
+    </div>
+    <div class="strip" tabindex="0" aria-label="Проекты Hitone">
+      <figure><img src="https://i3.photo.2gis.com/images/branch/0/30258560102248404_ec3d.jpg" alt="Белая кухня с островом" loading="lazy" referrerpolicy="no-referrer"><figcaption><b>01</b><span class="cap">Кухня с островом</span></figcaption></figure>
+      <figure><img src="https://i2.photo.2gis.com/images/branch/0/30258560102248405_3f08.jpg" alt="Тёмная кухня с барной стойкой" loading="lazy" referrerpolicy="no-referrer"><figcaption><b>02</b><span class="cap">Кухня со стойкой</span></figcaption></figure>
+      <figure><img src="https://i2.photo.2gis.com/images/branch/0/30258560102248401_b76b.jpg" alt="Серая угловая кухня" loading="lazy" referrerpolicy="no-referrer"><figcaption><b>03</b><span class="cap">Угловая кухня</span></figcaption></figure>
+      <figure><img src="https://i9.photo.2gis.com/images/branch/0/30258560102248398_2c73.jpg" alt="Чёрная кухня" loading="lazy" referrerpolicy="no-referrer"><figcaption><b>04</b><span class="cap">Тёмная кухня</span></figcaption></figure>
+      <figure><img src="https://i5.photo.2gis.com/images/branch/0/30258560102248400_13f1.jpg" alt="Кухня в доме с деревянными балками" loading="lazy" referrerpolicy="no-referrer"><figcaption><b>05</b><span class="cap">Кухня в доме</span></figcaption></figure>
+      <figure><img src="https://i4.photo.2gis.com/images/branch/0/30258560102248408_434e.jpg" alt="Кухня со стеклянной перегородкой" loading="lazy" referrerpolicy="no-referrer"><figcaption><b>06</b><span class="cap">Кухня-столовая</span></figcaption></figure>
+      <figure><img src="https://i1.photo.2gis.com/images/branch/0/30258560102248396_b476.jpg" alt="Светлая кухня с каменной столешницей" loading="lazy" referrerpolicy="no-referrer"><figcaption><b>07</b><span class="cap">Светлая кухня</span></figcaption></figure>
+    </div>
+    <p class="hint">Материалы, размеры и сроки по каждому проекту подпишем с ваших слов.</p>
+  </section>
+
+  <section class="sec" id="what">
+    <div class="sec-h"><h2>Что <i>делаем</i></h2></div>
+    <ul class="what">
+      <li><h3>Кухни</h3><p>Прямые, угловые, с островом и барной стойкой.</p></li>
+      <li><h3>Корпусная мебель</h3><p>Шкафы, гардеробные, прихожие, мебель для гостиной.</p></li>
+      <li><h3>Мебель на заказ</h3><p>По вашим размерам и под вашу планировку. Своё производство, доставка.</p></li>
+    </ul>
+  </section>
+</div>
+
+<section class="calc" id="calc">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Расчёт <i>кухни</i></h2>
+      <p>Три ответа, и сообщение откроется в WhatsApp. Ответим в рабочее время.</p>
+    </div>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend class="cap">Форма кухни</legend>
+        <div class="chips">
+          <label><input type="radio" name="shape" value="прямая" checked><span>Прямая</span></label>
+          <label><input type="radio" name="shape" value="угловая"><span>Угловая</span></label>
+          <label><input type="radio" name="shape" value="с островом"><span>С островом</span></label>
+          <label><input type="radio" name="shape" value="пока не знаю"><span>Пока не знаю</span></label>
+        </div>
+      </fieldset>
+      <div class="fld-row">
+        <div class="fld"><label class="cap" for="len">Длина стен, м</label><input id="len" name="len" inputmode="decimal" autocomplete="off" placeholder="3,2 и 1,8"></div>
+        <div class="fld"><label class="cap" for="when">Когда нужна</label><input id="when" name="when" autocomplete="off" placeholder="к февралю"></div>
+      </div>
+      <button type="submit">Отправить в WhatsApp</button>
+      <small>Без регистрации. Пишете со своего номера, фото комнаты можно приложить там же.</small>
+    </form>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="sec" id="rate">
+    <div class="rate">
+      <div class="n" aria-hidden="true">4,9<sup>из 5</sup></div>
+      <div class="t">
+        <p><b>Рейтинг в 2ГИС.</b> 59 оценок и 49 отзывов от тех, кому мы уже сделали мебель.</p>
+        <a class="link" href="https://2gis.kz/almaty/firm/70000001063440417/tab/reviews" target="_blank" rel="noopener">Читать отзывы в 2ГИС</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="find">
+    <div class="sec-h"><h2>Приезжайте <i>посмотреть</i></h2></div>
+    <div class="find">
+      <div>
+        <p class="addr">Улица Тажибаевой, 218<small>Блок 6, Бостандыкский район, Алматы</small></p>
+        <a class="cta" href="https://2gis.kz/almaty/directions/points/%7C76.891859%2C43.208931" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+        <dl class="list">
+          <div><dt class="cap">Телефоны</dt><dd><a href="tel:+77002196761">+7 700 219-67-61</a>, <a href="tel:+77028048766">+7 702 804-87-66</a></dd></div>
+          <div><dt class="cap">WhatsApp</dt><dd><a href="https://wa.me/77005055970" target="_blank" rel="noopener">+7 700 505-59-70</a></dd></div>
+          <div><dt class="cap">Instagram</dt><dd><a href="https://instagram.com/hitone.kz" target="_blank" rel="noopener">@hitone.kz</a></dd></div>
+          <div><dt class="cap">Оплата</dt><dd>Карта, наличные, QR, счёт для компаний</dd></div>
+        </dl>
+      </div>
+      <table class="hours" id="hours" aria-label="Режим работы">
+        <tbody>
+          <tr data-d="1"><td>Понедельник</td><td>10:00–19:00</td></tr>
+          <tr data-d="2"><td>Вторник</td><td>10:00–19:00</td></tr>
+          <tr data-d="3"><td>Среда</td><td>10:00–19:00</td></tr>
+          <tr data-d="4"><td>Четверг</td><td>10:00–19:00</td></tr>
+          <tr data-d="5"><td>Пятница</td><td>10:00–19:00</td></tr>
+          <tr data-d="6" class="off"><td>Суббота</td><td>выходной</td></tr>
+          <tr data-d="0" class="off"><td>Воскресенье</td><td>выходной</td></tr>
+        </tbody>
+      </table>
+      <div class="map" id="map"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Hitone, мебель на заказ. Алматы, улица Тажибаевой, 218, блок 6</span>
+    <span>Черновик сайта подготовил <a href="https://sarbonlab.kz" target="_blank" rel="noopener">SarbonLab</a></span>
+  </footer>
+</div>
+</main>
+
+<nav class="bar" aria-label="Быстрые действия">
+  <a href="#calc">Расчёт</a>
+  <a href="tel:+77002196761">Позвонить</a>
+  <a href="https://2gis.kz/almaty/directions/points/%7C76.891859%2C43.208931" target="_blank" rel="noopener">Маршрут</a>
+</nav>
+
+<script>
+(function(){
+  var now=new Date(Date.now()+5*3600*1000), d=now.getUTCDay(), m=now.getUTCHours()*60+now.getUTCMinutes();
+  var row=document.querySelector('#hours tr[data-d="'+d+'"]'); if(row) row.classList.add('today');
+  var work=d>=1&&d<=5, s=document.getElementById('status');
+  if(work&&m>=600&&m<1140) s.innerHTML='<b>Открыто</b> до 19:00';
+  else s.innerHTML='<b>Закрыто</b> до 10:00';
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target, a=['Здравствуйте! Хочу рассчитать кухню.','Форма: '+f.shape.value];
+    if(f.len.value.trim()) a.push('Длина стен: '+f.len.value.trim()+' м');
+    if(f.when.value.trim()) a.push('Когда нужна: '+f.when.value.trim());
+    window.open('https://wa.me/77005055970?text='+encodeURIComponent(a.join('\n')),'_blank','noopener');
+  });
+})();
+</script>
+<script charset="utf-8" src="https://widgets.2gis.com/js/DGWidgetLoader.js"></script>
+<script charset="utf-8">
+try{
+  var holder=document.getElementById('map'), w=document.write;
+  document.write=function(h){holder.insertAdjacentHTML('beforeend',h)};
+  new DGWidgetLoader({"width":"100%","height":440,"borderColor":"#E6E1D6","pos":{"lat":43.208931,"lon":76.891859,"zoom":16},"opt":{"city":"almaty"},"org":[{"id":"70000001063440417"}]});
+  document.write=w;
+}catch(e){}
+</script>
+</body>
+</html>

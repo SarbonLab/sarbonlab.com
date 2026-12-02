@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /files/
+Disallow: /demo/
 
 Sitemap: https://sarbonlab.kz/sitemap.xml
