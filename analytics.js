@@ -17,6 +17,9 @@
 (function () {
   'use strict';
 
+  // Локальный просмотр (localhost) в статистику и рекламные конверсии не попадает.
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) { return; }
+
   var YM_ID = 112184697;
   var GA_ID = 'G-8T0C5TFS6K';
   var AW_ID = 'AW-18425048791';   // Google Ads
@@ -87,8 +90,7 @@
     var href = node.getAttribute('href') || '';
     if (href.indexOf('wa.me') !== -1) {
       params.place = node.getAttribute('data-place')
-                   || (node.classList.contains('fab') ? 'fab'
-                   : node.classList.contains('btn-sm') ? 'header'
+                   || (node.classList.contains('btn-sm') ? 'header'
                    : node.closest('.mbar') ? 'mbar'
                    : 'body');
       goal('whatsapp_click', params);

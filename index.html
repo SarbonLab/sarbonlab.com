@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;600;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,298 +38,7 @@
   "address": { "@type": "PostalAddress", "addressLocality": "Алматы", "addressCountry": "KZ" }
 }
 </script>
-<style>
-:root{
-  --paper:#EEF2F4;
-  --panel:#FFFFFF;
-  --ink:#0B161F;
-  --ink2:#4C5D6B;
-  --green:#00A860;
-  --green-deep:#008A4F;
-  --red:#DE3B3B;
-  --line:#D5DEE4;
-  --line-dark:#22323F;
-  --r:6px;
-  --display:'Tektur',sans-serif;
-  --body:'Golos Text',sans-serif;
-  --mono:'JetBrains Mono',monospace;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6}
-a{color:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-::selection{background:var(--green);color:#fff}
-
-.mono{font-family:var(--mono)}
-
-/* ---------- Статус-бар ---------- */
-.statusbar{background:var(--ink);color:#8FA3B2;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em}
-.statusbar .wrap{display:flex;justify-content:space-between;padding-top:7px;padding-bottom:7px;gap:16px}
-.statusbar b{color:#fff;font-weight:500}
-.live{color:var(--green)}
-.live::before{content:"●";margin-right:6px;animation:blink 2.4s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-
-/* ---------- Шапка ---------- */
-header{position:sticky;top:0;z-index:50;background:rgba(238,242,244,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.06em;text-decoration:none;text-transform:uppercase}
-.logo i{font-style:normal;color:var(--green)}
-.nav-links{display:flex;gap:26px;list-style:none;align-items:center}
-.nav-links a{text-decoration:none;font-size:14px;font-weight:500;color:var(--ink2);font-family:var(--mono)}
-.nav-links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:var(--r);font-weight:600;font-size:15px;text-decoration:none;border:none;cursor:pointer;transition:background .15s,transform .12s}
-.btn:active{transform:translateY(1px)}
-.btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-.btn-green{background:var(--green);color:#fff}
-.btn-green:hover{background:var(--green-deep)}
-.btn-ghost{border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:#fff}
-.btn-sm{padding:10px 18px;font-size:14px}
-.burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
-.burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0}
-
-/* ---------- Общее для секций ---------- */
-section{padding:78px 0}
-.sec-label{font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.sec-label::before{content:"";width:34px;height:2px;background:var(--green)}
-h1,h2{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.01em;line-height:1.15}
-h1{font-size:clamp(27px,4.4vw,48px)}
-h2{font-size:clamp(21px,2.8vw,30px);margin-bottom:14px}
-.sec-sub{color:var(--ink2);max-width:38em;margin-bottom:42px;font-size:17.5px}
-
-/* ---------- Hero ---------- */
-.hero{padding:70px 0 50px}
-.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
-.hero p.lead{font-size:19px;color:var(--ink2);margin:22px 0 32px;max-width:30em}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-.partners{margin-top:30px;font-family:var(--mono);font-size:12.5px;color:var(--ink2);letter-spacing:.03em}
-.partners b{color:var(--ink);font-weight:500}
-
-/* ---------- Панель CRM (hero) ---------- */
-.board{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:14px 14px 0 -4px var(--ink)}
-.board-note{margin-top:22px;font-family:var(--mono);font-size:12.5px;color:var(--ink2);letter-spacing:.03em}
-.board-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:11px 16px;font-family:var(--mono);font-size:11.5px;color:var(--ink2);letter-spacing:.04em}
-.board-top b{color:var(--ink);font-weight:500}
-.board-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
-.col{background:var(--panel);padding:12px;min-height:230px}
-.col-title{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);display:flex;justify-content:space-between;padding-bottom:12px}
-.col-title em{font-style:normal;color:var(--green)}
-.card{border:1px solid var(--line);border-left:3px solid var(--green);border-radius:4px;padding:10px 12px;margin-bottom:8px;opacity:0;animation:cardIn .45s ease forwards}
-.card h4{font-size:13.5px;font-weight:600;margin-bottom:2px}
-.card .sum{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--green-deep)}
-.card .src{font-family:var(--mono);font-size:10.5px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em;margin-top:6px;display:block}
-.card:nth-child(2){animation-delay:.12s}
-.card:nth-child(3){animation-delay:.24s}
-.card:nth-child(4){animation-delay:.36s}
-.col:nth-child(2) .card{animation-delay:.45s}
-.col:nth-child(2) .card:nth-child(3){animation-delay:.57s}
-.col:nth-child(3) .card{animation-delay:.7s}
-@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){
-  .card{animation:none;opacity:1}
-  .live::before{animation:none}
-  html{scroll-behavior:auto}
-}
-
-/* ---------- Журнал потерь ---------- */
-.log-wrap{background:var(--ink);color:#C7D3DC;border-radius:var(--r);padding:34px 34px 28px;overflow-x:auto}
-.log-title{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8FA3B2;margin-bottom:20px}
-.log{font-family:var(--mono);font-size:13.5px;line-height:1.5;min-width:640px}
-.log-row{display:grid;grid-template-columns:58px 1.1fr 1.2fr 190px;gap:18px;padding:11px 0;border-bottom:1px solid var(--line-dark);align-items:baseline}
-.log-row:last-child{border-bottom:none}
-.log-row .t{color:#6E8494}
-.log-row .st{font-weight:700;text-align:right}
-.st-red{color:#FF6B6B}
-.st-green{color:#2BD98A}
-.log-div{margin:20px 0 14px;color:#6E8494;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:14px}
-.log-div::before,.log-div::after{content:"";flex:1;height:1px;background:var(--line-dark)}
-.log-after{color:#E8F0F5}
-.log-note{margin-top:26px;font-size:16.5px;color:#E8F0F5;max-width:36em;font-family:var(--body)}
-
-/* ---------- Реестр услуг ---------- */
-.registry{border-top:1.5px solid var(--ink)}
-.reg-row{display:grid;grid-template-columns:64px 1fr 1.4fr 40px;gap:22px;align-items:center;padding:24px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .15s,padding-left .15s}
-.reg-row:hover{background:var(--panel);padding-left:14px}
-.reg-row .idx{font-family:var(--mono);font-size:13px;color:var(--ink2)}
-.reg-row h3{font-family:var(--display);font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
-.reg-row p{font-size:15px;color:var(--ink2)}
-.reg-row .arr{font-family:var(--mono);font-size:18px;color:var(--green);text-align:right;transition:transform .15s}
-.reg-row:hover .arr{transform:translateX(5px)}
-
-/* ---------- Характеристики ---------- */
-.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.spec{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px}
-.spec .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--green-deep);margin-bottom:10px}
-.spec b{display:block;font-size:17px;margin-bottom:6px}
-.spec p{font-size:15px;color:var(--ink2)}
-
-/* ---------- Этапы ---------- */
-.pipeline{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--line);gap:1px}
-.stage{background:var(--panel);padding:24px 20px}
-.stage .n{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--green-deep);letter-spacing:.06em;display:block;margin-bottom:12px}
-.stage b{display:block;font-size:16px;margin-bottom:6px}
-.stage p{font-size:14px;color:var(--ink2)}
-
-/* ---------- CTA ---------- */
-.cta-box{background:var(--ink);color:#fff;border-radius:var(--r);padding:54px 48px;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center;position:relative;overflow:hidden}
-.cta-box::before{content:"SARBONLAB / SARBONLAB / SARBONLAB";position:absolute;top:14px;left:0;white-space:nowrap;font-family:var(--mono);font-size:11px;letter-spacing:.35em;color:#22323F;pointer-events:none}
-.cta-box h2{color:#fff}
-.cta-box p{color:#9FB1BE;font-size:17px}
-.cta-box .btn{justify-self:end;padding:17px 32px;font-size:16px}
-
-/* ---------- Подвал ---------- */
-footer{border-top:1px solid var(--line);padding:34px 0;font-family:var(--mono);font-size:12.5px;color:var(--ink2)}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.kommo-badge{display:inline-block;line-height:0}
-.kommo-badge img{width:127px;height:48px;display:block}
-
-/* ---------- WhatsApp FAB (моб.) ---------- */
-.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;width:54px;height:54px;border-radius:var(--r);background:var(--green);box-shadow:6px 6px 0 -2px var(--ink);align-items:center;justify-content:center;text-decoration:none}
-.fab svg{width:26px;height:26px;fill:#fff}
-
-/* ---------- Адаптив ---------- */
-@media (max-width:940px){
-  .hero-grid{grid-template-columns:1fr;gap:40px}
-  .reg-row{grid-template-columns:44px 1fr 40px}
-  .reg-row p{display:none}
-  .pipeline{grid-template-columns:1fr}
-  .cta-box{grid-template-columns:1fr;padding:40px 28px}
-  .cta-box .btn{justify-self:start}
-}
-@media (max-width:640px){
-  body{font-size:16px}
-  section{padding:54px 0}
-  .hero{padding:42px 0 28px}
-  .statusbar .wrap span:nth-child(2){display:none}
-  .nav-links{display:none;position:absolute;top:62px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;padding:18px 20px;gap:16px}
-  .nav-links.open{display:flex}
-  .burger{display:block}
-  .nav>.btn{display:none}
-  .hero-ctas .btn{width:100%}
-  .board{box-shadow:8px 8px 0 -3px var(--ink)}
-  .board-cols{grid-template-columns:1fr 1fr}
-  .col:nth-child(3){display:none}
-  .log-wrap{padding:24px 18px}
-  .specs{grid-template-columns:1fr}
-  .fab{display:flex}
-}
-
-/* ---------- FAQ ---------- */
-.faq{border-top:1.5px solid var(--ink)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 32px;gap:18px;align-items:center;padding:20px 4px;font-family:var(--display);font-weight:600;font-size:16px;text-transform:uppercase;letter-spacing:.02em}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:var(--mono);font-size:22px;color:var(--green);text-align:right;transition:transform .15s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq summary:hover{background:var(--panel)}
-.faq .a{padding:0 4px 22px;color:var(--ink2);font-size:15.5px;max-width:46em}
-.faq .a b{color:var(--ink)}
-
-/* ---------- Цены ---------- */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
-.plan{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 24px;display:flex;flex-direction:column}
-.plan.hot{border-color:var(--ink);box-shadow:10px 10px 0 -3px var(--ink)}
-.plan .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--green-deep);margin-bottom:10px;display:flex;justify-content:space-between}
-.plan h3{font-family:var(--display);font-weight:600;font-size:19px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px}
-.plan .price{font-family:var(--mono);font-size:22px;font-weight:700;margin-bottom:2px}
-.plan .term{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin-bottom:18px}
-.plan ul{list-style:none;font-size:14.5px;color:var(--ink2);flex:1}
-.plan li{padding:7px 0 7px 18px;border-top:1px solid var(--line);position:relative}
-.plan li::before{content:"—";position:absolute;left:0;color:var(--green);font-family:var(--mono)}
-.plan li b{color:var(--ink);font-weight:500}
-.plan .btn{margin-top:20px;width:100%}
-.plans-note{margin-top:18px;font-family:var(--mono);font-size:12.5px;color:var(--ink2);max-width:60em}
-.support-line{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 26px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;font-size:15px}
-.support-line b{font-family:var(--mono);font-size:17px}
-
-/* ---------- Интеграции ---------- */
-.integr{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:38px}
-.integr div{background:var(--panel);padding:22px 20px}
-.integr b{display:block;font-family:var(--display);font-weight:600;font-size:16px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:4px}
-.integr span{font-family:var(--mono);font-size:12px;color:var(--ink2)}
-
-/* ---------- Аудит ---------- */
-.audit-note{margin-top:14px;font-size:14.5px;color:var(--ink2);max-width:30em}
-.audit-note b{color:var(--ink);font-weight:500}
-.cta-list{list-style:none;margin-top:16px;font-size:15.5px;color:#C7D3DC}
-.cta-list li{padding:5px 0 5px 20px;position:relative}
-.cta-list li::before{content:"→";position:absolute;left:0;color:var(--green);font-family:var(--mono)}
-@media (max-width:940px){.plans{grid-template-columns:1fr}.integr{grid-template-columns:repeat(2,1fr)}}
-
-/* ---------- Мобильная полоса WhatsApp ---------- */
-.mbar{display:none}
-@media (max-width:640px){
-  .mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(238,242,244,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
-  .mbar .btn{width:100%;padding:15px 20px;font-size:15.5px}
-  .fab{display:none}
-  body{padding-bottom:78px}
-}
-
-/* ---------- Лид-магнит ---------- */
-.lm{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:var(--r);padding:30px 32px;display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
-.lm .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--green-deep);margin-bottom:10px}
-.lm h3{font-family:var(--display);font-weight:600;font-size:clamp(19px,2.4vw,24px);text-transform:uppercase;letter-spacing:.01em;line-height:1.2;margin-bottom:10px}
-.lm p{font-size:15.5px;color:var(--ink2)}
-.lm .acts{display:flex;flex-direction:column;gap:10px}
-.lm .acts .btn{width:100%}
-.lm .acts a.more{font-family:var(--mono);font-size:12.5px;color:var(--ink2);text-align:center}
-@media (max-width:940px){.lm{grid-template-columns:1fr;padding:26px 22px}}
-
-/* ---------- Доп. услуги ---------- */
-.extras{margin-top:34px}
-.extras-h{font-family:var(--display);font-weight:600;font-size:19px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px}
-.extras-sub{color:var(--ink2);font-size:15.5px;margin-bottom:14px;max-width:46em}
-.extras .support-line{margin-top:10px}
-.extras .support-line span small{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px}
-.extras .support-line.pack{border-color:var(--ink);border-width:1.5px}
-
-/* ---------- Цифры доверия, кейсы ---------- */
-.trust{grid-template-columns:repeat(3,1fr);margin-top:46px}
-.trust b{font-size:clamp(24px,3vw,32px);text-transform:none;letter-spacing:0;margin-bottom:6px}
-.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:38px}
-.case-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 24px;text-decoration:none;color:inherit;transition:border-color .15s}
-.case-card:hover{border-color:var(--ink)}
-.case-card .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--green-deep);margin-bottom:10px}
-.case-card h3{font-family:var(--display);font-weight:600;font-size:clamp(19px,2.4vw,24px);text-transform:uppercase;letter-spacing:.01em;line-height:1.2;margin-bottom:8px}
-.case-card p{font-size:15.5px;color:var(--ink2);max-width:40em}
-.case-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 18px;max-width:640px}
-.case-nums b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.1}
-.case-nums span{font-family:var(--mono);font-size:12px;color:var(--ink2)}
-.case-card .more{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--green-deep)}
-.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.cert{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px;display:flex;flex-direction:column}
-.cert-img{display:flex;align-items:center;justify-content:center;aspect-ratio:1100/778;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper);margin-bottom:18px;text-decoration:none;color:var(--ink)}
-.cert-img img{width:100%;height:100%;object-fit:contain;display:block}
-.cert-img .badge-img{width:auto;height:auto;max-width:62%}
-.cert-img .wordmark{font-family:var(--display);font-weight:600;font-size:clamp(24px,3vw,32px);letter-spacing:.01em}
-.cert .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--green-deep);margin-bottom:10px}
-.cert b{display:block;font-size:17px;margin-bottom:6px}
-.cert p{font-size:15px;color:var(--ink2)}
-.cert .more{margin-top:auto;padding-top:14px;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--green-deep)}
-@media (max-width:940px){.certs{grid-template-columns:1fr}.cert-img{max-width:460px}}
-.free-line{border-left:4px solid var(--green)}
-@media (max-width:640px){.trust{grid-template-columns:1fr}}
-/* в меню главной 10 пунктов: плотнее, а ниже 1180px — бургер, кнопка WhatsApp остаётся */
-.nav-links{gap:14px}
-/* ---------- Меню: бургер до 1179px ---------- */
-@media (max-width:1179px) and (min-width:641px){
-  .nav-links{display:none;position:absolute;top:62px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;padding:18px 20px;gap:16px}
-  .nav-links.open{display:flex}
-  .burger{display:block}
-  .nav>.btn{margin-left:auto;margin-right:10px}
-}
-
-/* ---------- Быстрые задачи, баннер лицензий ---------- */
-a.support-line{text-decoration:none;color:inherit;transition:border-color .15s}
-a.support-line:hover{border-color:var(--ink)}
-.quick .support-line{flex-wrap:nowrap}
-.quick .support-line>span{flex:1}
-.quick .support-line>b{color:var(--green-deep);white-space:nowrap}
-@media (max-width:640px){.quick .support-line{flex-wrap:wrap}}
-.lic-sec{padding-top:0}
-</style>
+<link rel="stylesheet" href="/site.css?v=20261203">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -410,34 +119,23 @@ a.support-line:hover{border-color:var(--ink)}
  ]
 }
 </script>
-<link rel="stylesheet" href="/decor.css?v=1119h">
-<script src="/decor.js?v=1119h" defer></script>
 </head>
-<body>
-
-<!-- Статус-бар -->
-<div class="statusbar">
-  <div class="wrap">
-    <span><b>SARBONLAB</b> // система продаж</span>
-    <span>Алматы / Казахстан</span>
-    <span class="live">принимаем заявки</span>
-  </div>
-</div>
+<body class="home">
 
 <header>
   <div class="wrap nav">
     <a class="logo" href="/">Sarbon<i>Lab</i></a>
     <ul class="nav-links" id="menu">
-      <li><a href="#services">/услуги</a></li>
-      <li><a href="#industries">/отрасли</a></li>
-      <li><a href="#why">/почему-мы</a></li>
-      <li><a href="#cases">/кейсы</a></li>
-      <li><a href="#steps">/этапы</a></li>
-      <li><a href="#pricing">/цены</a></li>
-      <li><a href="/licenzii-amocrm.html">/лицензии</a></li>
-      <li><a href="#faq">/вопросы</a></li>
-      <li><a href="/blog/">/статьи</a></li>
-      <li><a href="/contacts.html">/контакты</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#industries">Отрасли</a></li>
+      <li><a href="#why">Почему мы</a></li>
+      <li><a href="#cases">Кейсы</a></li>
+      <li><a href="#steps">Этапы</a></li>
+      <li><a href="#pricing">Цены</a></li>
+      <li><a href="/licenzii-amocrm.html">Лицензии</a></li>
+      <li><a href="#faq">Вопросы</a></li>
+      <li><a href="/blog/">Статьи</a></li>
+      <li><a href="/contacts.html">Контакты</a></li>
     </ul>
     <a class="btn btn-green btn-sm" href="https://wa.me/77075213922" target="_blank" rel="noopener">Написать в WhatsApp</a>
     <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
@@ -449,55 +147,65 @@ a.support-line:hover{border-color:var(--ink)}
 <main>
 <!-- HERO -->
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="sec-label">Внедрение CRM · автоматизация продаж</div>
-      <h1>Наведём порядок в&nbsp;продажах вашего бизнеса</h1>
-      <p class="lead">Внедряем CRM, подключаем WhatsApp и телефонию, автоматизируем отдел продаж. Заявки перестанут теряться, а вы будете видеть каждую сделку.</p>
+  <div class="wrap hero3">
+    <div class="hero3-t">
+      <p class="eyebrow">Внедрение amoCRM и Битрикс24 в Казахстане</p>
+      <h1>Клиент написал в&nbsp;субботу. <b>Ответили в&nbsp;понедельник.</b></h1>
+      <p class="lead"><b>Он уже купил у других.</b> Настраиваем CRM так, чтобы на каждую заявку из WhatsApp, Instagram и звонков отвечали за минуты, а вы видели каждую сделку.</p>
       <div class="hero-ctas">
         <a class="btn btn-green" href="https://wa.me/77075213922?text=Здравствуйте!%20Хочу%20бесплатный%20аудит%20продаж" target="_blank" rel="noopener">Бесплатный аудит продаж</a>
-        <a class="btn btn-ghost" href="#services">Смотреть услуги</a>
+        <a class="btn btn-ghost" href="#pricing">Цены и сроки</a>
       </div>
       <p class="partners">Официальный партнёр: <b><a href="https://www.amocrm.ru/partners/sarbonlab" target="_blank" rel="noopener" style="color:inherit">amoCRM</a></b> / <b><a href="/bitrix24.html" style="color:inherit">Битрикс24</a></b> / <b><a href="/kommo.html" style="color:inherit">Kommo</a></b> / <b><a href="https://wazzup24.ru/?utm_p=sskx6y" target="_blank" rel="noopener" style="color:inherit">Wazzup</a></b> / <b>SIPUNI</b></p>
     </div>
-
-    <!-- Панель CRM -->
-    <div>
-    <div class="board" aria-hidden="true">
-      <div class="board-top">
-        <span><b>ВОРОНКА ПРОДАЖ</b> — вид из CRM</span>
-        <span>сделок: 7</span>
+    <div class="hero-vis"><p class="src">Заявки приходят из: <span>WhatsApp</span><span>Instagram</span><span>звонков</span><span>сайта</span><span>2ГИС</span></p>
+    <div class="hchat" id="chat">
+      <div class="hchat-tabs" role="tablist" aria-label="Переписка с клиентом">
+        <button role="tab" aria-selected="true" data-m="lost">Без CRM</button>
+        <button role="tab" aria-selected="false" data-m="ok">С CRM</button>
       </div>
-      <div class="board-cols">
-        <div class="col">
-          <div class="col-title">Новая заявка <em>3</em></div>
-          <div class="card"><h4>Стоматология</h4><div class="sum">850 000 ₸</div><span class="src">whatsapp</span></div>
-          <div class="card"><h4>Мебельное производство</h4><div class="sum">1 200 000 ₸</div><span class="src">звонок</span></div>
-          <div class="card"><h4>Автосервис</h4><div class="sum">340 000 ₸</div><span class="src">instagram</span></div>
-        </div>
-        <div class="col">
-          <div class="col-title">В работе <em>2</em></div>
-          <div class="card"><h4>Салон красоты</h4><div class="sum">560 000 ₸</div><span class="src">whatsapp</span></div>
-          <div class="card"><h4>Оптовая торговля</h4><div class="sum">2 400 000 ₸</div><span class="src">звонок</span></div>
-        </div>
-        <div class="col">
-          <div class="col-title">Оплачено <em>2</em></div>
-          <div class="card"><h4>Недвижимость</h4><div class="sum">795 000 ₸</div><span class="src">whatsapp</span></div>
-          <div class="card"><h4>Учебный центр</h4><div class="sum">250 000 ₸</div><span class="src">звонок</span></div>
-        </div>
+      <div class="thread" data-t="lost">
+        <p class="day">суббота</p>
+        <div class="hmsg in"><p>Здравствуйте! Сколько стоит кухня 3 метра?</p><time>21:14</time></div>
+        <p class="day">воскресенье</p>
+        <div class="hmsg in"><p>Вы работаете?</p><time>11:02</time></div>
+        <p class="day">понедельник</p>
+        <div class="hmsg out"><p>Добрый день! Да, работаем. Что вас интересует?</p><time>09:40</time></div>
+        <div class="hmsg in"><p>Спасибо, уже заказали в другом месте.</p><time>09:55</time></div>
+        <p class="verdict bad">Заявка потеряна: ответили через 36 часов</p>
       </div>
+      <div class="thread" data-t="ok" hidden>
+        <p class="day">суббота</p>
+        <div class="hmsg in"><p>Здравствуйте! Сколько стоит кухня 3 метра?</p><time>21:14</time></div>
+        <div class="hmsg out"><p>Здравствуйте! Заявку приняли. Менеджер Айгерим ответит завтра до 10:00, а пока пришлю примеры и цены.</p><time>21:14</time></div>
+        <p class="sys">Сделка создана · ответственный: Айгерим · задача до 10:00</p>
+        <p class="day">воскресенье</p>
+        <div class="hmsg out"><p>Доброе утро! Это Айгерим. Посчитала три варианта, отправляю.</p><time>09:52</time></div>
+        <div class="hmsg in"><p>Отлично, давайте второй. Когда замер?</p><time>10:05</time></div>
+        <p class="verdict good">Сделка в работе: первый ответ за 1 минуту</p>
+      </div>
+      <p class="hchat-note">Пример переписки</p>
     </div>
-      <p class="board-note">Пример интерфейса. Данные условные</p>
+    <div class="hdeal lost" aria-hidden="true">
+      <span class="hdeal-k">Без CRM</span>
+      <b>Блокнот менеджера</b>
+      <dl><div><dt>Суббота</dt><dd>никто не увидел</dd></div><div><dt>Воскресенье</dt><dd>выходной</dd></div><div><dt>Понедельник</dt><dd>клиент ушёл</dd></div></dl>
     </div>
+    <div class="hdeal ok" aria-hidden="true">
+      <span class="hdeal-k">Сделка в CRM</span>
+      <b>Кухня 3 метра</b>
+      <dl><div><dt>Этап</dt><dd>Замер назначен</dd></div><div><dt>Ответственный</dt><dd>Айгерим</dd></div><div><dt>Задача</dt><dd>до 10:00</dd></div></dl>
+    </div></div>
   </div>
   <div class="wrap">
-    <div class="integr trust">
+    <div class="facts">
       <div><b>7 дней</b><span>в среднем до запуска CRM в работу</span></div>
-      <div><b>1696</b><span>позиций номенклатуры перенесли в одном проекте</span></div>
+      <div><b>от 250 000 ₸</b><span>внедрение под ключ, сумму называем до старта</span></div>
       <div><b>14 дней</b><span>бесплатного сопровождения после сдачи</span></div>
     </div>
   </div>
 </section>
+<div class="tape" aria-hidden="true"><div class="tape-in"><span>amoCRM</span><span>Битрикс24</span><span>WhatsApp</span><span>Instagram</span><span>Telegram</span><span>SIPUNI</span><span>1С</span><span>Крыша</span><span>Сайт и формы</span><span>Google Таблицы</span><span>Почта</span><span>Чат-боты</span><span>amoCRM</span><span>Битрикс24</span><span>WhatsApp</span><span>Instagram</span><span>Telegram</span><span>SIPUNI</span><span>1С</span><span>Крыша</span><span>Сайт и формы</span><span>Google Таблицы</span><span>Почта</span><span>Чат-боты</span></div></div>
 
 <!-- ЛИЦЕНЗИИ ЧЕРЕЗ НАС -->
 <section class="lm-sec lic-sec">
@@ -519,11 +227,9 @@ a.support-line:hover{border-color:var(--ink)}
 <!-- ЖУРНАЛ ПОТЕРЬ -->
 <section>
   <div class="wrap">
-    <div class="sec-label">Диагностика</div>
     <h2>Так теряются деньги — каждый день</h2>
     <p class="sec-sub">Типичный день отдела продаж без системы. Узнаёте себя?</p>
     <div class="log-wrap">
-      <div class="log-title">// журнал_потерь.log — без CRM</div>
       <div class="log">
         <div class="log-row"><span class="t">09:12</span><span>Заявка из WhatsApp</span><span>менеджер не ответил</span><span class="st st-red">[ ПОТЕРЯНА ]</span></div>
         <div class="log-row"><span class="t">11:47</span><span>Звонок, новый клиент</span><span>записан в блокнот</span><span class="st st-red">[ ЗАБЫТ ]</span></div>
@@ -559,45 +265,70 @@ a.support-line:hover{border-color:var(--ink)}
 <!-- РЕЕСТР УСЛУГ -->
 <section id="services">
   <div class="wrap">
-    <div class="sec-label">Реестр услуг</div>
     <h2>Что мы внедряем</h2>
     <p class="sec-sub">От внедрения CRM до полной автоматизации отдела продаж — под ключ, с обучением команды.</p>
-    <div class="registry">
-      <a class="reg-row" href="/amocrm.html">
-        <span class="idx">01</span>
+    <div class="bento">
+      <a class="tile t1" href="/amocrm.html">
         <h3>Внедрение amoCRM</h3>
-        <p>Воронки, автоматизация, обучение менеджеров. Все заявки — в одной системе.</p>
-        <span class="arr">→</span>
+        <p>Воронки, автоматизация, обучение менеджеров. Все заявки - в одной системе.</p>
+        <div class="ui kan" aria-hidden="true">
+          <div><h4>Новая заявка <em>3</em></h4><i><b>Стоматология</b><u>850 000 ₸</u><small>WhatsApp</small></i><i><b>Автосервис</b><u>340 000 ₸</u><small>Instagram</small></i></div>
+          <div><h4>В работе <em>2</em></h4><i><b>Салон красоты</b><u>560 000 ₸</u><small>WhatsApp</small></i><i><b>Оптовая торговля</b><u>2 400 000 ₸</u><small>звонок</small></i></div>
+          <div><h4>Оплачено <em>2</em></h4><i><b>Недвижимость</b><u>795 000 ₸</u><small>WhatsApp</small></i><i><b>Учебный центр</b><u>250 000 ₸</u><small>звонок</small></i></div>
+        </div>
+        <span class="ui-note">Пример воронки, данные условные</span>
+        <span class="go">Подробнее</span>
       </a>
-      <a class="reg-row" href="/bitrix24.html">
-        <span class="idx">02</span>
+      <a class="tile t2" href="/bitrix24.html">
         <h3>Внедрение Битрикс24</h3>
         <p>CRM, задачи и процессы всей компании в одной системе.</p>
-        <span class="arr">→</span>
+        <div class="ui todo" aria-hidden="true">
+          <i class="done"><b>Счёт отправлен</b></i>
+          <i><span><b>Перезвонить по КП</b><small>сегодня, 15:00</small></span></i>
+          <i><span><b>Замер у клиента</b><small>завтра, 11:00</small></span></i>
+        </div>
+        <span class="go">Подробнее</span>
       </a>
-      <a class="reg-row" href="/whatsapp.html">
-        <span class="idx">03</span>
+      <a class="tile t3" href="/whatsapp.html">
         <h3>WhatsApp в CRM</h3>
         <p>Вся переписка с клиентами в одном окне. Официально, через Wazzup, без банов.</p>
-        <span class="arr">→</span>
+        <div class="ui mini" aria-hidden="true">
+          <i>Здравствуйте! Вы сегодня работаете?</i>
+          <i class="o">Да, до 20:00. Записать вас?</i>
+          <em>переписка сохранена в сделке</em>
+        </div>
+        <span class="go">Подробнее</span>
       </a>
-      <a class="reg-row" href="#contact">
-        <span class="idx">04</span>
+      <a class="tile t4" href="#contact">
         <h3>Телефония</h3>
         <p>Запись звонков, распределение по менеджерам, аналитика разговоров. SIPUNI.</p>
-        <span class="arr">→</span>
+        <div class="ui calls" aria-hidden="true">
+          <i><span><b>Входящий, 02:14</b><small>запись в карточке клиента</small></span><span class="wave"><s style="height:6px"></s><s style="height:14px"></s><s style="height:9px"></s><s style="height:18px"></s><s style="height:11px"></s><s style="height:16px"></s><s style="height:7px"></s><s style="height:13px"></s></span></i>
+          <i><span><b>Пропущенный</b><small>задача менеджеру: перезвонить</small></span><span class="wave"><s style="height:4px"></s><s style="height:4px"></s><s style="height:4px"></s></span></i>
+        </div>
+        <span class="go">Обсудить</span>
       </a>
-      <a class="reg-row" href="#contact">
-        <span class="idx">05</span>
+      <a class="tile t5" href="#contact">
         <h3>Чат-боты и автоматизация</h3>
         <p>Рутину делает система, а не менеджер: автоответы, напоминания, рассылки.</p>
-        <span class="arr">→</span>
+        <div class="ui bot" aria-hidden="true">
+          <i>Сколько стоит доставка?</i>
+          <i class="o">По Алматы бесплатно от 20 000 ₸. Оформить заказ?</i>
+          <span class="tag">ответил бот за 3 секунды</span>
+        </div>
+        <span class="go">Обсудить</span>
       </a>
-      <a class="reg-row" href="#contact">
-        <span class="idx">06</span>
-        <h3>Сайты и посадочные</h3>
-        <p>Сайт, который передаёт заявки прямо в вашу CRM — без ручного переноса.</p>
-        <span class="arr">→</span>
+      <a class="tile t6" href="#contact">
+        <div class="tx">
+          <h3>Сайты и посадочные</h3>
+          <p>Сайт, который передаёт заявки прямо в вашу CRM - без ручного переноса.</p>
+          <span class="go">Обсудить</span>
+        </div>
+        <div class="ui site" aria-hidden="true">
+          <div class="brow"><div><b>Оставьте заявку</b><u></u><u></u><em>Отправить</em></div></div>
+          <span>→</span>
+          <div class="newlead"><b>Новая заявка с сайта</b>сделка создана, менеджер назначен</div>
+        </div>
       </a>
     </div>
   </div>
@@ -606,111 +337,76 @@ a.support-line:hover{border-color:var(--ink)}
 <!-- ОТРАСЛИ -->
 <section id="industries">
   <div class="wrap">
-    <div class="sec-label">Отрасли</div>
     <h2>Настраиваем под ваш бизнес</h2>
     <p class="sec-sub">CRM в салоне и в транспортной компании настраивается по-разному: разные воронки, разные напоминания, разные поля. Ниже — как мы это делаем в каждой отрасли.</p>
     <div class="registry">
       <a class="reg-row" href="/crm-dlya-avtoservisa.html">
-        <span class="idx">01</span>
         <h3>Автосервис и СТО</h3>
         <p>Записи на ремонт, история по каждой машине, напоминания о плановом ТО.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-stomatologii.html">
-        <span class="idx">02</span>
         <h3>Стоматологии</h3>
         <p>План лечения доходит до кресла, пациенты возвращаются на профгигиену.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-kliniki.html">
-        <span class="idx">03</span>
         <h3>Клиники и стоматологии</h3>
         <p>Звонки не теряются, пациенты приходят, план лечения доходит до кресла.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-avtomoyki.html">
-        <span class="idx">04</span>
         <h3>Автомойки и детейлинг</h3>
         <p>Запись из WhatsApp, история по машине, клиенты возвращаются на мойку и детейлинг.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-shkoly.html">
-        <span class="idx">05</span>
         <h3>Школы и курсы</h3>
         <p>Заявки доходят до пробного урока, после пробного — до оплаты курса.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-proizvodstva.html">
-        <span class="idx">06</span>
         <h3>Производство и опт</h3>
         <p>Длинные сделки под контролем, история отгрузок, повторные закупки.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-salona.html">
-        <span class="idx">07</span>
         <h3>Салоны красоты</h3>
         <p>Записи и напоминания, история визитов, возврат клиентов. База остаётся у салона.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-stroitelnoy-kompanii.html">
-        <span class="idx">08</span>
         <h3>Строительство</h3>
         <p>Заявки и замеры не теряются, смета уходит быстрее конкурентов.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-nedvizhimosti.html">
-        <span class="idx">09</span>
         <h3>Недвижимость</h3>
         <p>Агентства, риэлторы, аренда. Объекты и клиенты связаны, показы не срываются.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-internet-magazina.html">
-        <span class="idx">10</span>
         <h3>Интернет-магазины</h3>
         <p>Заказы из Instagram и WhatsApp в одной системе, история покупок, повторные продажи.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-fitnesa.html">
-        <span class="idx">11</span>
         <h3>Фитнес и обучение</h3>
         <p>Клубы, учебные и детские центры. Абонементы продлеваются, ушедшие возвращаются.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-avtosalona.html">
-        <span class="idx">12</span>
         <h3>Автосалоны и дилеры</h3>
         <p>Заявки с площадок не теряются, тест-драйвы не срываются, кредит и трейд-ин под контролем.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-logistiki.html">
-        <span class="idx">13</span>
         <h3>Логистика</h3>
         <p>Перевозки и склад. Ставка уходит первой, история рейсов под рукой.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-turagentstva.html">
-        <span class="idx">14</span>
         <h3>Турагентства</h3>
         <p>Заявки из мессенджеров, история поездок, продажи в следующем сезоне.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-obshchepita.html">
-        <span class="idx">15</span>
         <h3>Кафе и рестораны</h3>
         <p>Банкеты и брони под контролем, заказы на доставку из мессенджеров.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-yuristov.html">
-        <span class="idx">16</span>
         <h3>Юристы и бухгалтеры</h3>
         <p>Абонементы продлеваются, консультации доходят до договора.</p>
-        <span class="arr">&rarr;</span>
       </a>
       <a class="reg-row" href="/crm-dlya-rekrutinga.html">
-        <span class="idx">17</span>
         <h3>Кадровые агентства</h3>
         <p>Вакансии и кандидаты по этапам, база кандидатов работает на будущее.</p>
-        <span class="arr">&rarr;</span>
       </a>
     </div>
   </div>
@@ -719,7 +415,6 @@ a.support-line:hover{border-color:var(--ink)}
 <!-- ХАРАКТЕРИСТИКИ -->
 <section id="why">
   <div class="wrap">
-    <div class="sec-label">Почему SarbonLab</div>
     <h2>Характеристики подрядчика</h2>
     <div class="specs" style="margin-top:38px">
       <div class="spec"><div class="k">статус</div><b>Официальный партнёр</b><p>amoCRM, Wazzup и SIPUNI — работаем напрямую с вендорами, помогаем с тарифами.</p><p style="margin-top:10px"><a href="https://www.amocrm.ru/partners/sarbonlab" target="_blank" rel="noopener" style="color:var(--green-deep)">Проверить статус на сайте amoCRM →</a></p></div>
@@ -733,7 +428,6 @@ a.support-line:hover{border-color:var(--ink)}
 <!-- СЕРТИФИКАТЫ -->
 <section id="certs">
   <div class="wrap">
-    <div class="sec-label">Документы</div>
     <h2>Партнёрские статусы и сертификаты</h2>
     <p class="sec-sub">Работаем с вендорами по партнёрским программам. Каждый статус можно проверить — по сертификату или на сайте вендора.</p>
     <div class="certs">
@@ -765,7 +459,6 @@ a.support-line:hover{border-color:var(--ink)}
 <!-- КЕЙСЫ -->
 <section id="cases">
   <div class="wrap">
-    <div class="sec-label">Кейсы</div>
     <h2>Что уже внедрили</h2>
     <div class="cases">
       <a class="case-card" href="/keys-proizvoditel-oborudovaniya.html">
@@ -777,6 +470,7 @@ a.support-line:hover{border-color:var(--ink)}
           <div><b>10</b><span>шаблонов документов</span></div>
           <div><b>14</b><span>рабочих дней</span></div>
         </div>
+        <p class="case-extra"><span><b>6</b> отделов в одной системе</span><span><b>1696</b> позиций номенклатуры</span><span><b>2284</b> контрагента перенесли</span></p>
         <span class="more">Читать кейс →</span>
       </a>
     </div>
@@ -786,7 +480,6 @@ a.support-line:hover{border-color:var(--ink)}
 <!-- ЭТАПЫ -->
 <section id="steps">
   <div class="wrap">
-    <div class="sec-label">Процесс</div>
     <h2>Пять этапов до работающей системы</h2>
     <p class="sec-sub">От первого разговора до отдела продаж, который работает в CRM каждый день.</p>
     <div class="pipeline">
@@ -802,7 +495,6 @@ a.support-line:hover{border-color:var(--ink)}
 <!-- ИНТЕГРАЦИИ -->
 <section id="integrations">
   <div class="wrap">
-    <div class="sec-label">Совместимость</div>
     <h2>С чем связываем CRM</h2>
     <p class="sec-sub">Заявки из всех каналов попадают в одну систему, а данные не переносятся руками.</p>
     <div class="integr">
@@ -824,7 +516,6 @@ a.support-line:hover{border-color:var(--ink)}
 <!-- ЦЕНЫ -->
 <section id="pricing">
   <div class="wrap">
-    <div class="sec-label">Цены и сроки</div>
     <h2>Сколько стоит внедрение</h2>
     <p class="sec-sub">Три типовых пакета. Точную сумму называем после бесплатного аудита, когда понятно, сколько каналов, людей и интеграций нужно подключить.</p>
     <div class="plans">
@@ -893,14 +584,13 @@ a.support-line:hover{border-color:var(--ink)}
       <div class="support-line"><span><b style="font-family:var(--body);font-size:16px">Запуск рекламы</b><small>Instagram и Facebook, TikTok, Google, Яндекс. Рекламный бюджет оплачивается площадке отдельно</small></span><b>от 100 000 ₸ + ведение от 150 000 ₸ / мес</b></div>
       <div class="support-line pack"><span><b style="font-family:var(--body);font-size:16px">Заявки под ключ</b><small>Лендинг + запуск рекламы + amoCRM: заявки приходят и сразу попадают в воронку</small></span><b>от 450 000 ₸</b></div>
     </div>
-    <p class="plans-note">// Лицензии amoCRM, <a href="https://wazzup24.ru/?utm_p=sskx6y" target="_blank" rel="noopener" style="color:var(--green-deep)">Wazzup</a> и SIPUNI оплачиваются вендорам отдельно. Как партнёр помогаем выбрать тариф без переплаты. <a href="/licenzii-amocrm.html" style="color:var(--green-deep)">Цены на лицензии amoCRM →</a></p>
+    <p class="plans-note">Лицензии amoCRM, <a href="https://wazzup24.ru/?utm_p=sskx6y" target="_blank" rel="noopener" style="color:var(--green-deep)">Wazzup</a> и SIPUNI оплачиваются вендорам отдельно. Как партнёр помогаем выбрать тариф без переплаты. <a href="/licenzii-amocrm.html" style="color:var(--green-deep)">Цены на лицензии amoCRM →</a></p>
   </div>
 </section>
 
 <!-- FAQ -->
 <section id="faq">
   <div class="wrap">
-    <div class="sec-label">Вопросы</div>
     <h2>Частые вопросы</h2>
     <p class="sec-sub">Коротко о деньгах, сроках и о том, что будет после запуска.</p>
     <div class="faq">
@@ -965,28 +655,16 @@ a.support-line:hover{border-color:var(--ink)}
 
 <footer>
   <div class="wrap foot">
-    <div>© 2026 SARBONLAB (СарбонЛаб) // внедрение CRM и автоматизация // Алматы, Казахстан</div>
+    <div>© 2026 SARBONLAB (СарбонЛаб) · внедрение CRM и автоматизация · Алматы, Казахстан</div>
     <div><a href="tel:+77075213922">+7 707 521 39 22</a> · <a href="mailto:Sarbonlab@gmail.com">Sarbonlab@gmail.com</a> · <a href="https://www.instagram.com/sarbonlab/" target="_blank" rel="noopener">Instagram</a> · <a href="https://t.me/SarbonLab_channel" target="_blank" rel="noopener">Telegram</a> · <a href="/privacy.html">Политика</a> · <a href="/terms.html">Соглашение</a> · <a href="/licenzii-amocrm.html">Лицензии amoCRM</a> · <a href="/kommo.html" hreflang="en">Kommo setup (EN)</a> · <a href="https://www.amocrm.ru/partners/sarbonlab" target="_blank" rel="noopener">Мы в каталоге партнёров amoCRM</a></div>
     <a class="kommo-badge" href="https://www.kommo.com/" target="_blank" rel="noopener" title="Сертифицированный партнёр Kommo"><img src="/files/kommo-partner-badge.svg" width="127" height="48" alt="Kommo partner" loading="lazy"></a>
   </div>
 </footer>
 
 <div class="mbar"><a class="btn btn-green" href="https://wa.me/77075213922?text=Здравствуйте!%20Хочу%20бесплатный%20аудит%20продаж" target="_blank" rel="noopener">Бесплатный аудит в WhatsApp</a></div>
-<a class="fab" href="https://wa.me/77075213922" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.4 2 11.9c0 2.1.6 4 1.7 5.7L2 22l4.5-1.6c1.6 1 3.5 1.5 5.5 1.5 5.5 0 10-4.4 10-9.9S17.5 2 12 2zm5.7 14c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4 0 .1 0 .7-.2 1.5z"/></svg>
-</a>
 
-<script>
-const burger=document.getElementById('burger'),menu=document.getElementById('menu');
-burger.addEventListener('click',()=>{
-  const open=menu.classList.toggle('open');
-  burger.setAttribute('aria-expanded',open);
-});
-menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-  menu.classList.remove('open');burger.setAttribute('aria-expanded','false');
-}));
-</script>
 <script src="/analytics.js" defer></script>
 <noscript><div><img src="https://mc.yandex.ru/watch/112184697" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<script src="/site.js?v=20261203" defer></script>
 </body>
 </html>
