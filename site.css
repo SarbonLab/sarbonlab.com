@@ -186,6 +186,9 @@ h1 b{font-weight:800;color:#fff;display:block}
 .plan .k{font-size:13.5px;font-weight:600;color:var(--green-deep);margin-bottom:10px;display:flex;justify-content:space-between;gap:10px}
 .plan.hot .k{color:var(--ink)}
 .plan h3{font-weight:700;font-size:22px;margin-bottom:10px}
+.plan .pain{font-size:14.5px;color:var(--ink2);margin:-4px 0 12px;line-height:1.35}
+.plan.hot .pain{color:var(--ink)}
+.quick .support-line>span>b{white-space:normal}
 .plan .price{font:800 clamp(26px,2.6vw,34px)/1 var(--display);letter-spacing:-.04em;margin-bottom:6px}
 .plan .term{font-size:14.5px;color:var(--ink2);margin-bottom:18px}
 .plan.hot .term{color:var(--ink)}
