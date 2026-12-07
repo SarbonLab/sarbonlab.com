@@ -29,8 +29,30 @@ header{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff}
 .lang-sw a:hover{color:#fff}
 .lang-sw a[aria-current]{background:#fff;color:var(--ink)}
 .cur-sel{appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.08);color:#fff;border:none;border-radius:999px;font:600 14px/1 var(--body);padding:9px 12px;cursor:pointer;text-align:center}
-.cur-sel:hover{background:rgba(255,255,255,.16)}
 .cur-sel option{color:#0B161F;background:#fff}
+.cur-sel.enh{display:none}
+.cur-dd{position:relative}
+.cur-btn{display:inline-flex;align-items:center;gap:6px;height:32px;background:rgba(255,255,255,.08);color:#fff;border:none;border-radius:999px;font:600 12.5px/1 var(--body);padding:0 11px 0 12px;cursor:pointer;transition:background .15s}
+.cur-btn:hover,.cur-btn[aria-expanded=true]{background:rgba(255,255,255,.16)}
+.cur-btn b{font-size:14px;font-weight:700}
+.cur-btn span{color:#C9D3DA}
+.cur-btn::after{content:"";width:6px;height:6px;border-right:1.5px solid #C9D3DA;border-bottom:1.5px solid #C9D3DA;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cur-btn[aria-expanded=true]::after{transform:translateY(1px) rotate(-135deg)}
+.cur-list{position:absolute;right:0;top:calc(100% + 10px);min-width:190px;background:#fff;color:var(--ink);border-radius:16px;padding:6px;list-style:none;box-shadow:0 16px 40px rgba(11,22,31,.3);z-index:70;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .15s,transform .15s,visibility .15s}
+.cur-dd.open .cur-list{opacity:1;visibility:visible;transform:none}
+.cur-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:14.5px;cursor:pointer;outline:none}
+.cur-list li b{width:18px;text-align:center;font-weight:700}
+.cur-list li i{margin-left:auto;font-style:normal;font-size:12px;color:var(--ink2)}
+.cur-list li:hover,.cur-list li:focus{background:var(--mint)}
+.cur-list li[aria-selected=true]{font-weight:600}
+.cur-list li[aria-selected=true] b{color:var(--green-deep)}
+.cur-list li[aria-selected=true] i::after{content:" ✓";color:var(--green-deep);font-weight:700}
+.nav-links .menu-cta{display:none}
+.menu-backdrop{position:fixed;inset:64px 0 0 0;background:rgba(11,22,31,.55);z-index:40;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+.burger span{transition:transform .18s,opacity .18s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .cur-note{background:var(--mint);color:var(--ink);font-size:13.5px;line-height:1.4;padding:8px 20px;text-align:center}
 /* в Unbounded нет казахских букв (ә ғ қ ң ө ұ ү һ) - на казахских страницах заголовки Montserrat */
 html[lang=kk]{--display:'Montserrat',sans-serif}
@@ -284,8 +306,15 @@ footer a{color:#DCE4E9}
 /* телефон */
 .mbar{display:none}
 @media (max-width:1299px){
-  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--ink);flex-direction:column;align-items:flex-start;padding:18px 20px 22px;gap:16px}
-  .nav-links.open{display:flex}
+  .nav-links{display:flex;visibility:hidden;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .18s,transform .18s,visibility .18s;position:absolute;top:64px;left:0;right:0;background:var(--ink);flex-direction:column;align-items:stretch;padding:4px 20px 18px;gap:0;max-height:calc(100vh - 64px);overflow-y:auto;border-top:1px solid rgba(255,255,255,.08);box-shadow:0 24px 40px rgba(0,0,0,.35)}
+  .nav-links.open{visibility:visible;opacity:1;transform:none;pointer-events:auto}
+  .nav-links li{border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav-links li:last-child,.nav-links li:nth-last-child(2){border-bottom:none}
+  .nav-links a{display:flex;justify-content:space-between;align-items:center;padding:15px 2px;font-size:17px;color:#fff}
+  .nav-links li:not(.menu-cta) a::after{content:"→";color:#5E7180;font-size:16px;transition:transform .15s,color .15s}
+  .nav-links li:not(.menu-cta) a:hover::after{transform:translateX(3px);color:var(--green)}
+  .nav-links a[aria-current]{color:var(--green)}
+  .menu-backdrop.on{opacity:1;visibility:visible}
   .burger{display:block}
   .nav>.lang-sw{margin-left:auto}
   .nav{gap:10px}
@@ -312,6 +341,10 @@ footer a{color:#DCE4E9}
   section{padding:58px 0}
   .hero{padding:32px 0 44px}
   .nav>.btn{display:none}
+  .nav-links .menu-cta{display:block;padding:14px 0 4px}
+  .nav-links .menu-cta a{justify-content:center;padding:0 20px;font-size:16px;color:var(--ink)}
+  .cur-btn span{display:none}
+  .cur-btn{padding:0 9px 0 11px}
   .hero-ctas .btn{width:100%}
   .log-wrap{padding:24px 18px}
   #industries .registry{grid-template-columns:1fr}
