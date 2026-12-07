@@ -161,6 +161,7 @@ section:has(>.wrap:not(.pg)>.specs){background:var(--mint)}
 .wrap>*+.doc{margin-top:12px}
 .calc+.doc{max-width:none;columns:2;column-gap:56px}
 .calc+.doc h2:not(:first-child){break-before:column;margin-top:0}
+@media (max-width:940px){.calc+.doc{columns:1}.calc+.doc h2:not(:first-child){break-before:auto;margin-top:40px}}
 .doc h2{font-weight:700;font-size:clamp(20px,2.2vw,27px);line-height:1.15;max-width:none;margin:40px 0 14px}
 .doc h2:first-child{margin-top:0}
 .doc h3{font-weight:600;font-size:19px;line-height:1.2;margin:26px 0 10px}
