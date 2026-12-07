@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to connect WhatsApp to amoCRM: methods, broadcasts and setup</title>
+<meta name="description" content="How to connect WhatsApp and WhatsApp Business to amoCRM: via Wazzup with a QR code or via the Business API. Broadcasts without getting your number banned, setup in one day, pricing.">
+<link rel="canonical" href="https://sarbonlab.kz/en/blog/whatsapp-v-amocrm.html"><link rel="alternate" hreflang="ru" href="https://sarbonlab.kz/blog/whatsapp-v-amocrm.html">
+<link rel="alternate" hreflang="kk" href="https://sarbonlab.kz/kk/blog/whatsapp-v-amocrm.html">
+<link rel="alternate" hreflang="en" href="https://sarbonlab.kz/en/blog/whatsapp-v-amocrm.html">
+<link rel="alternate" hreflang="x-default" href="https://sarbonlab.kz/blog/whatsapp-v-amocrm.html">
+
+
+
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SarbonLab">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://sarbonlab.kz/en/blog/whatsapp-v-amocrm.html">
+<meta property="og:title" content="How to connect WhatsApp to amoCRM: methods, broadcasts and setup">
+<meta property="og:description" content="How to connect WhatsApp and WhatsApp Business to amoCRM: via Wazzup with a QR code or via the Business API. Broadcasts without getting your number banned, setup in one day, pricing.">
+<meta property="og:image" content="https://sarbonlab.kz/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LocalBusiness",
+ "name": "SarbonLab",
+ "alternateName": [
+  "SarbonLab",
+  "Sarbon Lab",
+  "Sarbon Lab"
+ ],
+ "description": "CRM implementation (amoCRM, Bitrix24), WhatsApp and telephony integration, sales automation",
+ "url": "https://sarbonlab.kz",
+ "telephone": "+77075213922",
+ "email": "Sarbonlab@gmail.com",
+ "sameAs": [
+  "https://www.instagram.com/sarbonlab/",
+  "https://t.me/SarbonLab_channel"
+ ],
+ "areaServed": "Kazakhstan",
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Almaty",
+  "addressCountry": "KZ"
+ }
+}
+</script>
+<link rel="stylesheet" href="/site.css?v=20261207">
+<link rel="stylesheet" href="/inner.css?v=20261203">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to connect WhatsApp to amoCRM: methods, broadcasts and setup",
+  "description": "How to connect WhatsApp and WhatsApp Business to amoCRM: via Wazzup with a QR code or via the Business API. Broadcasts without getting your number banned, setup in one day, pricing.",
+  "datePublished": "2026-09-23",
+  "dateModified": "2026-11-14",
+  "inLanguage": "ru",
+  "mainEntityOfPage": "https://sarbonlab.kz/en/blog/whatsapp-v-amocrm.html",
+  "image": "https://sarbonlab.kz/og-cover.jpg",
+  "author": {
+   "@type": "Organization",
+   "name": "SarbonLab",
+   "url": "https://sarbonlab.kz"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "SarbonLab",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://sarbonlab.kz/apple-touch-icon.png"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://sarbonlab.kz/en/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Articles",
+    "item": "https://sarbonlab.kz/en/blog/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "WhatsApp in amoCRM"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "How do you connect WhatsApp to amoCRM?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "The most common way is through the Wazzup service: the number is connected via QR code, like WhatsApp Web, and linked to the right pipeline. After that, every new message creates a deal, and the rep replies right from the customer record. Setup takes about one day."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Do you need the WhatsApp Business API?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "For most small companies, no: connecting regular WhatsApp or WhatsApp Business is enough. The API is needed for mass notifications, a large number of reps on one number and special reliability requirements."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "How much does it cost to connect WhatsApp to amoCRM?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "The Wazzup subscription is paid monthly per the service’s plan, plus a one-time setup. Connecting WhatsApp is included in every implementation package we offer, from 250,000 ₸; if you already have amoCRM, we’ll connect it separately."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Will the number get banned after connecting to a CRM?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Connecting to a CRM by itself is not a reason for a ban. WhatsApp bans for spam: mass messages to strangers and complaints. Only message first those who left their contact details themselves."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can you connect several WhatsApp numbers?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes, with Wazzup you can connect several numbers and route messages from each one to its own reps or pipelines."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can you send WhatsApp broadcasts from amoCRM?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. You can send a message to a group of customers from the CRM with their name inserted, and replies land in their records. For your own customers and in small batches, this works from a regular number. Mass notifications require the WhatsApp Business API with templates approved by Meta."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Does WhatsApp Business work with amoCRM?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Both regular WhatsApp and WhatsApp Business connect the same way, via QR code. The number, catalog and greeting in the app stay as they were."
+    }
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="logo" href="/en/">Sarbon<i>Lab</i></a>
+<ul class="nav-links" id="menu">
+<li><a href="/en/#services">Services</a></li>
+<li><a href="/en/#industries">Industries</a></li>
+<li><a href="/en/#why">Why us</a></li>
+<li><a href="/en/#cases">Case studies</a></li>
+<li><a href="/en/#steps">Process</a></li>
+<li><a href="/en/licenzii-amocrm.html">Licenses</a></li>
+<li><a href="/en/blog/">Articles</a></li>
+<li><a href="/en/contacts.html">Contacts</a></li>
+</ul><div class="lang-sw" aria-label="Language"><a href="/blog/whatsapp-v-amocrm.html" hreflang="ru" lang="ru">RU</a><a href="/kk/blog/whatsapp-v-amocrm.html" hreflang="kk" lang="kk">KZ</a><a href="/en/blog/whatsapp-v-amocrm.html" hreflang="en" lang="en" aria-current="true">EN</a></div>
+
+<a class="btn btn-green btn-sm" href="https://wa.me/77075213922" target="_blank" rel="noopener">Message us on WhatsApp</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<main class="narrow">
+<section class="pg-top">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/en/">Home</a> / <a href="/en/blog/">Articles</a> / WhatsApp in amoCRM</nav>
+<div class="sec-label">Article</div>
+<h1>How to connect WhatsApp to amoCRM: methods, broadcasts and setup</h1>
+<p class="lead">In Kazakhstan, most small-business leads come through WhatsApp. While conversations live on reps’ personal phones, the head of sales can’t see them, and when an employee leaves, the conversations leave with them. Let’s look at how to move WhatsApp into amoCRM.</p>
+<p class="art-meta">September 23, 2026 · 3 min read · SarbonLab, official amoCRM partner</p>
+</div>
+</section>
+<section class="pg-body">
+<div class="wrap">
+<div class="doc">
+<h2>What WhatsApp inside a CRM gives you</h2>
+<ul>
+<li>Every new message automatically creates a deal, so no lead gets lost.</li>
+<li>The rep replies from the customer record with the full history in view: past purchases, calls, agreements.</li>
+<li>The head of sales sees all conversations and each rep’s response time.</li>
+<li>If a rep leaves, the conversations stay with the company, and the new employee picks up where they left off.</li>
+<li>You can set up an auto-reply outside business hours and reminders about customers who went quiet.</li>
+</ul>
+<h2>Two ways to connect</h2>
+<p>WhatsApp and amoCRM are most often connected through <b><a href="https://wazzup24.ru/?utm_p=sskx6y" rel="noopener" style="color:inherit" target="_blank">Wazzup</a></b>. We are its official partner. It offers two options.</p>
+<p><b>Regular WhatsApp or WhatsApp Business.</b> The number is connected via QR code, much like WhatsApp Web on a computer. Set up in one day, works with your current number, and customers notice nothing. Suits most small companies.</p>
+<p><b>WhatsApp Business API.</b> Meta’s official channel for businesses. Company verification is required, the first messages to a customer can only be sent using approved templates, and Meta charges for template messages. Suits cases where you need mass notifications, several dozen reps on one number or strict reliability requirements.</p>
+<h2>The honest truth about bans</h2>
+<p>WhatsApp bans numbers not for connecting to a CRM, but for spam-like behavior: mass messages to strangers, lots of complaints, a sudden spike in outgoing messages from a new number. The same rules apply without a CRM, from a regular phone.</p>
+<p>To avoid the risk:</p>
+<ul>
+<li>only message first those who left their contact details themselves;</li>
+<li>don’t send broadcasts to purchased databases;</li>
+<li>on a new number, ramp up messaging gradually;</li>
+<li>for mass notifications, use the WhatsApp Business API.</li>
+</ul>
+<h2>Regular WhatsApp or WhatsApp Business: which one to connect</h2>
+<p>Both apps connect to amoCRM the same way: via a QR code. If your company already has a WhatsApp Business number with a catalog and a greeting, there is no need to change it. If your managers message clients from personal numbers, set up one work number and connect it. Then the conversations belong to the company, not to an employee.</p>
+<h2>WhatsApp broadcasts from amoCRM</h2>
+<p>From amoCRM you can message a whole group of clients at once: for example, everyone who bought six months ago, or everyone whose deal stalled after a commercial proposal. Each message goes out with the client's name filled in, and the reply lands in their record.</p>
+<p>Here are the limits. Sending to your own clients in small batches from a regular number works. Mass messaging to someone else's or a purchased database will almost certainly get the number banned. For regular notifications to hundreds or thousands of recipients you need the WhatsApp Business API: there, messages are sent using templates pre-approved by Meta.</p>
+<h2>How the setup works</h2>
+<ul>
+<li><b>We connect the number</b> and check that messages land in the right pipeline.</li>
+<li><b>We set up lead routing</b>: which manager gets a new lead and what happens if they don't reply within 15 minutes.</li>
+<li><b>We add templates</b> for frequent replies so managers don't type the same thing over and over.</li>
+<li><b>We connect Instagram and Telegram</b> if clients message you there too, all in one window.</li>
+<li><b>We train your team</b> to work from the CRM, not from their phones.</li>
+</ul>
+<p>WhatsApp integration is included in every implementation package we offer. If you already have amoCRM, we connect WhatsApp separately, turnkey: 50,000 ₸, one day (<a href="/en/#bystro">quick tasks</a>). More on the <a href="/en/whatsapp.html">“WhatsApp in CRM”</a> page.</p>
+<h2>FAQ</h2>
+<div class="art-faq">
+<details><summary>How do you connect WhatsApp to amoCRM?</summary><div class="a">The most common way is through the Wazzup service: the number is connected via QR code, like WhatsApp Web, and linked to the right pipeline. After that, every new message creates a deal, and the rep replies right from the customer record. Setup takes about one day.</div></details>
+<details><summary>Do you need the WhatsApp Business API?</summary><div class="a">For most small companies, no: connecting regular WhatsApp or WhatsApp Business is enough. The API is needed for mass notifications, a large number of reps on one number and special reliability requirements.</div></details>
+<details><summary>How much does it cost to connect WhatsApp to amoCRM?</summary><div class="a">The Wazzup subscription is paid monthly per the service’s plan, plus a one-time setup. Connecting WhatsApp is included in every implementation package we offer, from 250,000 ₸; if you already have amoCRM, we’ll connect it separately.</div></details>
+<details><summary>Will the number get banned after connecting to a CRM?</summary><div class="a">Connecting to a CRM by itself is not a reason for a ban. WhatsApp bans for spam: mass messages to strangers and complaints. Only message first those who left their contact details themselves.</div></details>
+<details><summary>Can you connect several WhatsApp numbers?</summary><div class="a">Yes, with Wazzup you can connect several numbers and route messages from each one to its own reps or pipelines.</div></details>
+<details><summary>Can you send WhatsApp broadcasts from amoCRM?</summary><div class="a">Yes. You can send a message to a group of customers from the CRM with their name inserted, and replies land in their records. For your own customers and in small batches, this works from a regular number. Mass notifications require the WhatsApp Business API with templates approved by Meta.</div></details>
+<details><summary>Does WhatsApp Business work with amoCRM?</summary><div class="a">Yes. Both regular WhatsApp and WhatsApp Business connect the same way, via QR code. The number, catalog and greeting in the app stay as they were.</div></details>
+</div>
+</div>
+</div>
+</section>
+<!-- ЛИД-МАГНИТ -->
+<section class="lm-sec">
+<div class="wrap">
+<div class="lm">
+<div>
+<div class="k">Checklist · free</div>
+<h3>10 signs your business is losing leads</h3>
+<p>Check your sales team in 5 minutes. Every sign in the checklist comes with a simple fix you can apply even without a CRM.</p>
+</div>
+<div class="acts">
+<a class="btn btn-green" data-goal="checklist_click" data-place="lead-magnet" href="https://wa.me/77075213922?text=Hello!%20Please%20send%20me%20the%20checklist%20%E2%80%9C10%20signs%20you%20are%20losing%20leads%E2%80%9D" rel="noopener" target="_blank">Get it on WhatsApp</a>
+<a class="more" href="/en/checklist.html">First 3 signs on the website →</a>
+<a class="more" href="/en/kalkulyator.html">Calculate how much you’re losing →</a>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="cta-box">
+<div>
+<h2>Free 30-minute sales audit</h2>
+<p style="margin-top:10px">A call on WhatsApp or Zoom. We’ll find where your leads get lost and tell you honestly whether you need a CRM, and which one.</p>
+</div>
+<a class="btn btn-green" href="https://wa.me/77075213922?text=Hello!%20I'd%20like%20a%20free%20sales%20audit" target="_blank" rel="noopener">Book an audit</a>
+</div>
+<div class="related">
+<div class="k">Further reading</div>
+<div class="posts">
+<a class="post" href="/en/blog/skolko-stoit-amocrm.html"><div><h3>How much amoCRM costs</h3><p>amoCRM license prices in tenge, minimum payment period, the micro-business package and implementation cost. A full budget for a team of 3 managers.</p></div><span class="arr">→</span></a>
+<a class="post" href="/en/blog/pochemu-menedzhery-ne-rabotayut-v-crm.html"><div><h3>Why teams don’t use the CRM</h3><p>You bought a CRM, and a month later your managers are back to notebooks and personal WhatsApp. Six reasons why this happens and what to do about it.</p></div><span class="arr">→</span></a>
+<a class="post" href="/en/blog/amocrm-ili-bitrix24.html"><div><h3>amoCRM or Bitrix24</h3><p>How amoCRM and Bitrix24 differ, who each system suits and how to avoid the wrong choice. A breakdown from an integrator who implements both.</p></div><span class="arr">→</span></a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap foot">
+<div>© 2026 SARBONLAB (SarbonLab) · CRM implementation and automation · Almaty, Kazakhstan</div>
+<div><a href="tel:+77075213922">+7 707 521 39 22</a> · <a href="mailto:Sarbonlab@gmail.com">Sarbonlab@gmail.com</a> · <a href="https://www.instagram.com/sarbonlab/" rel="noopener" target="_blank">Instagram</a> · <a href="https://t.me/SarbonLab_channel" rel="noopener" target="_blank">Telegram</a> · <a href="/en/privacy.html">Privacy Policy</a> · <a href="/en/terms.html">Terms</a> · <a href="/en/licenzii-amocrm.html">amoCRM licenses</a> · <a href="https://www.amocrm.ru/partners/sarbonlab" rel="noopener" target="_blank">We are in the amoCRM partner directory</a></div>
+</div>
+</footer>
+<div class="mbar"><a class="btn btn-green" href="https://wa.me/77075213922?text=Hello!%20I'd%20like%20a%20free%20sales%20audit" rel="noopener" target="_blank">Free audit on WhatsApp</a></div>
+<script src="/analytics.js" defer=""></script>
+<noscript><div><img src="https://mc.yandex.ru/watch/112184697" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+<script src="/site.js?v=20261203" defer=""></script>
+</body>
+</html>

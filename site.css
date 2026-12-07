@@ -20,10 +20,18 @@ header{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff}
 .logo{font:800 19px/1 var(--display);letter-spacing:-.02em;text-decoration:none;color:#fff}
 .logo i{font-style:normal;color:var(--green)}
 .nav-links{display:flex;gap:20px;list-style:none;align-items:center}
-.nav-links a{text-decoration:none;font-size:14.5px;font-weight:500;color:#C9D3DA;transition:color .15s}
+.nav-links a{white-space:nowrap;text-decoration:none;font-size:14.5px;font-weight:500;color:#C9D3DA;transition:color .15s}
 .nav-links a:hover{color:#fff}
 .burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
 .burger span{display:block;width:22px;height:2px;background:#fff;margin:5px 0}
+.lang-sw{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.lang-sw a{font:600 12.5px/1 var(--body);color:#C9D3DA;text-decoration:none;padding:7px 9px;border-radius:999px}
+.lang-sw a:hover{color:#fff}
+.lang-sw a[aria-current]{background:#fff;color:var(--ink)}
+/* в Unbounded нет казахских букв (ә ғ қ ң ө ұ ү һ) - на казахских страницах заголовки Montserrat */
+html[lang=kk]{--display:'Montserrat',sans-serif}
+.nav>.btn{white-space:nowrap}
+@media (max-width:1599px){.nav{gap:12px}.nav-links{gap:12px}.nav-links a{font-size:13.5px}.lang-sw a{padding:7px 7px}}
 
 /* кнопки */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .12s}
@@ -248,11 +256,11 @@ footer a{color:#DCE4E9}
 
 /* телефон */
 .mbar{display:none}
-@media (max-width:1179px){
+@media (max-width:1299px){
   .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--ink);flex-direction:column;align-items:flex-start;padding:18px 20px 22px;gap:16px}
   .nav-links.open{display:flex}
   .burger{display:block}
-  .nav>.btn{margin-left:auto}
+  .nav>.lang-sw{margin-left:auto}
 }
 @media (max-width:940px){
   .hero3{display:block}

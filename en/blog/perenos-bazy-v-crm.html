@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to migrate your client database to a CRM without losses or duplicates</title>
+<meta name="description" content="How to move your client database from Excel, Google Sheets, 1C and managers’ phones to amoCRM without losses or duplicates: preparation, cleanup, import and verification step by step.">
+<link rel="canonical" href="https://sarbonlab.kz/en/blog/perenos-bazy-v-crm.html"><link rel="alternate" hreflang="ru" href="https://sarbonlab.kz/blog/perenos-bazy-v-crm.html">
+<link rel="alternate" hreflang="kk" href="https://sarbonlab.kz/kk/blog/perenos-bazy-v-crm.html">
+<link rel="alternate" hreflang="en" href="https://sarbonlab.kz/en/blog/perenos-bazy-v-crm.html">
+<link rel="alternate" hreflang="x-default" href="https://sarbonlab.kz/blog/perenos-bazy-v-crm.html">
+
+
+
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SarbonLab">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://sarbonlab.kz/en/blog/perenos-bazy-v-crm.html">
+<meta property="og:title" content="How to migrate your client database to a CRM without losses or duplicates">
+<meta property="og:description" content="How to move your client database from Excel, Google Sheets, 1C and managers’ phones to amoCRM without losses or duplicates: preparation, cleanup, import and verification step by step.">
+<meta property="og:image" content="https://sarbonlab.kz/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LocalBusiness",
+ "name": "SarbonLab",
+ "alternateName": [
+  "SarbonLab",
+  "Sarbon Lab",
+  "Sarbon Lab"
+ ],
+ "description": "CRM implementation (amoCRM, Bitrix24), WhatsApp and telephony integration, sales automation",
+ "url": "https://sarbonlab.kz",
+ "telephone": "+77075213922",
+ "email": "Sarbonlab@gmail.com",
+ "sameAs": [
+  "https://www.instagram.com/sarbonlab/",
+  "https://t.me/SarbonLab_channel"
+ ],
+ "areaServed": "Kazakhstan",
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Almaty",
+  "addressCountry": "KZ"
+ }
+}
+</script>
+<link rel="stylesheet" href="/site.css?v=20261207">
+<link rel="stylesheet" href="/inner.css?v=20261203">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to migrate your client database to a CRM without losses or duplicates",
+  "description": "How to move your client database from Excel, Google Sheets, 1C and managers’ phones to amoCRM without losses or duplicates: preparation, cleanup, import and verification step by step.",
+  "datePublished": "2026-09-23",
+  "dateModified": "2026-11-14",
+  "inLanguage": "ru",
+  "mainEntityOfPage": "https://sarbonlab.kz/en/blog/perenos-bazy-v-crm.html",
+  "image": "https://sarbonlab.kz/og-cover.jpg",
+  "author": {
+   "@type": "Organization",
+   "name": "SarbonLab",
+   "url": "https://sarbonlab.kz"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "SarbonLab",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://sarbonlab.kz/apple-touch-icon.png"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://sarbonlab.kz/en/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Articles",
+    "item": "https://sarbonlab.kz/en/blog/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Migrating your database to a CRM"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "How do I move a client database from Excel to amoCRM?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Gather all clients into one spreadsheet, bring phone numbers to one format, remove duplicates and create the fields you need in amoCRM. Then upload the file through the built-in import, mapping columns to fields. Start with a test file of 10–20 rows."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "How do I avoid duplicates when migrating a database?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Look for duplicates by phone number before importing: sort the spreadsheet by number and merge matches, keeping the most complete record. After the upload, you can run an extra check with the CRM’s built-in duplicate search."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can I migrate a database from 1C or another CRM?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. The data is exported to Excel or CSV, adapted to the new CRM’s structure and uploaded with the same import. It’s best to put open deals straight into the right pipeline stages."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "How long does database migration take?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "For a database of up to a few thousand clients, migration including cleanup takes 1–3 days. Most of the time goes into preparing the spreadsheet; the import itself takes minutes."
+    }
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="logo" href="/en/">Sarbon<i>Lab</i></a>
+<ul class="nav-links" id="menu">
+<li><a href="/en/#services">Services</a></li>
+<li><a href="/en/#industries">Industries</a></li>
+<li><a href="/en/#why">Why us</a></li>
+<li><a href="/en/#cases">Case studies</a></li>
+<li><a href="/en/#steps">Process</a></li>
+<li><a href="/en/licenzii-amocrm.html">Licenses</a></li>
+<li><a href="/en/blog/">Articles</a></li>
+<li><a href="/en/contacts.html">Contacts</a></li>
+</ul><div class="lang-sw" aria-label="Language"><a href="/blog/perenos-bazy-v-crm.html" hreflang="ru" lang="ru">RU</a><a href="/kk/blog/perenos-bazy-v-crm.html" hreflang="kk" lang="kk">KZ</a><a href="/en/blog/perenos-bazy-v-crm.html" hreflang="en" lang="en" aria-current="true">EN</a></div>
+
+<a class="btn btn-green btn-sm" href="https://wa.me/77075213922" target="_blank" rel="noopener">Message us on WhatsApp</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<main class="narrow">
+<section class="pg-top">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/en/">Home</a> / <a href="/en/blog/">Articles</a> / Migrating your database to a CRM</nav>
+<div class="sec-label">Article</div>
+<h1>How to migrate your client database to a CRM without losses or duplicates</h1>
+<p class="lead">Your client database is the most valuable thing your sales team has. Usually it’s scattered across Excel files, Google Sheets, notebooks and managers’ phones. When you move to a CRM, you need to bring it together without losing anything and without loading junk into the system. Here’s how to do it.</p>
+<p class="art-meta">September 23, 2026 · 4 min read · SarbonLab, official amoCRM partner</p>
+</div>
+</section>
+<section class="pg-body">
+<div class="wrap">
+<div class="doc">
+<h2>Where the database usually lives</h2>
+<ul>
+<li><b>Excel or Google Sheets</b> — the easiest case, it transfers almost entirely.</li>
+<li><b>Managers’ phones and WhatsApp</b> — there are contacts but no history, and each manager has their own share of clients.</li>
+<li><b>An old CRM or 1C</b> — the data is there, but it has to be exported and adapted to the new structure.</li>
+<li><b>Notebooks and memory</b> — this will have to be restored by hand, but only once.</li>
+</ul>
+<p>The first step is to gather everything into one spreadsheet. Even if the sources differ, the CRM import still runs from a single file.</p>
+<h2>Step 1. Decide what to migrate</h2>
+<p>Not everything in your spreadsheets belongs in the CRM. A good rule: migrate clients you’ve been in touch with over the last 2–3 years, and everyone who has ever bought. “Just in case” contacts with no name and no history only clutter the system.</p>
+<p>Separately decide what goes in as a <b>contact</b> (a person), what as a <b>company</b> (a legal entity) and what as a <b>deal</b> (a current sale). It’s best to put open deals straight into the right pipeline stage so the manager can pick up where they left off.</p>
+<h2>Step 2. Standardize the spreadsheet</h2>
+<ul>
+<li><b>One row — one client.</b> No merged cells and no multiple phone numbers in one cell separated by commas.</li>
+<li><b>Phone numbers in one format</b>: +7 707 000 00 00. The CRM uses the phone number to recognize a client when they message on WhatsApp or call.</li>
+<li><b>First and last name</b> — in separate columns, or at least in a consistent order.</li>
+<li><b>Responsible manager</b> — a separate column, so clients are assigned to people right away.</li>
+<li><b>Source</b> — where the client came from, if known. Useful for reports.</li>
+</ul>
+<h2>Step 3. Remove duplicates</h2>
+<p>If the database was assembled from several sources, the same client is almost certainly recorded two or three times: under different managers, with the name spelled differently. Look for duplicates by phone number: sort the spreadsheet by number and merge matches, keeping the most complete record. After importing into the CRM, you can run an extra check with the built-in duplicate search.</p>
+<h2>Step 4. Prepare fields in the CRM</h2>
+<p>Before importing, the CRM must have every field your spreadsheet has: birthday, city, client type, last purchase date. If a field is missing, data from that column simply won’t load. This is also the time to decide which fields you really need: the fewer there are, the more willingly managers fill them in.</p>
+<h2>Step 5. Import and verification</h2>
+<p>amoCRM and Bitrix24 both have a built-in import from Excel and CSV: you upload the file and map spreadsheet columns to CRM fields. Start with a test file of 10–20 rows, check that everything landed in the right fields, and only then upload the whole database.</p>
+<p>After the import, open a few random cards and compare them with the source: phone, responsible manager, deal stage. Field-mapping errors are better caught right away than a month later.</p>
+<h2>Common mistakes</h2>
+<p><b>Migrating “as is.”</b> Junk in the spreadsheet becomes junk in the CRM, except now you have to use it every day.</p>
+<p><b>Forgetting managers’ phones.</b> The hottest clients often live only in a salesperson’s WhatsApp. They need to be collected separately, or they’ll stay outside the system.</p>
+<p><b>Migrating before setting up the pipeline.</b> Stages and fields first, then the database. Otherwise you’ll have to sort open deals into stages by hand a second time. We covered how to define stages in the article <a href="/en/blog/voronka-prodazh-v-crm.html">“Sales pipeline in a CRM”</a>.</p>
+<h2>How long it takes</h2>
+<p>For a database of up to a few thousand clients, migration including cleanup takes 1–3 days. Data migration is included in every implementation package we offer; all we need from you is an export in any format. If amoCRM is already running and you only need the migration, we do it separately: 40,000 ₸, 1–2 days (<a href="/en/#bystro">quick tasks</a>). More about the workflow — in the article <a href="/en/blog/etapy-vnedreniya-crm.html">“CRM implementation stages”</a>.</p>
+<h2>FAQ</h2>
+<div class="art-faq">
+<details><summary>How do I move a client database from Excel to amoCRM?</summary><div class="a">Gather all clients into one spreadsheet, bring phone numbers to one format, remove duplicates and create the fields you need in amoCRM. Then upload the file through the built-in import, mapping columns to fields. Start with a test file of 10–20 rows.</div></details>
+<details><summary>How do I avoid duplicates when migrating a database?</summary><div class="a">Look for duplicates by phone number before importing: sort the spreadsheet by number and merge matches, keeping the most complete record. After the upload, you can run an extra check with the CRM’s built-in duplicate search.</div></details>
+<details><summary>Can I migrate a database from 1C or another CRM?</summary><div class="a">Yes. The data is exported to Excel or CSV, adapted to the new CRM’s structure and uploaded with the same import. It’s best to put open deals straight into the right pipeline stages.</div></details>
+<details><summary>How long does database migration take?</summary><div class="a">For a database of up to a few thousand clients, migration including cleanup takes 1–3 days. Most of the time goes into preparing the spreadsheet; the import itself takes minutes.</div></details>
+</div>
+</div>
+</div>
+</section>
+<!-- ЛИД-МАГНИТ -->
+<section class="lm-sec">
+<div class="wrap">
+<div class="lm">
+<div>
+<div class="k">Checklist · free</div>
+<h3>10 signs your business is losing leads</h3>
+<p>Check your sales team in 5 minutes. Every sign in the checklist comes with a simple fix you can apply even without a CRM.</p>
+</div>
+<div class="acts">
+<a class="btn btn-green" data-goal="checklist_click" data-place="lead-magnet" href="https://wa.me/77075213922?text=Hello!%20Please%20send%20me%20the%20checklist%20%E2%80%9C10%20signs%20you%20are%20losing%20leads%E2%80%9D" rel="noopener" target="_blank">Get it on WhatsApp</a>
+<a class="more" href="/en/checklist.html">First 3 signs on the website →</a>
+<a class="more" href="/en/kalkulyator.html">Calculate how much you’re losing →</a>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="cta-box">
+<div>
+<h2>Free 30-minute sales audit</h2>
+<p style="margin-top:10px">A call on WhatsApp or Zoom. We’ll find where your leads get lost and tell you honestly whether you need a CRM, and which one.</p>
+</div>
+<a class="btn btn-green" href="https://wa.me/77075213922?text=Hello!%20I'd%20like%20a%20free%20sales%20audit" target="_blank" rel="noopener">Book an audit</a>
+</div>
+<div class="related">
+<div class="k">Further reading</div>
+<div class="posts">
+<a class="post" href="/en/blog/etapy-vnedreniya-crm.html"><div><h3>CRM implementation stages</h3><p>How CRM implementation works step by step: audit, pipeline, messengers and telephony, data migration, training, ongoing support. Timelines and what we need from you.</p></div><span class="arr">→</span></a>
+<a class="post" href="/en/blog/voronka-prodazh-v-crm.html"><div><h3>Sales pipeline in a CRM</h3><p>How to define sales pipeline stages: rules, common mistakes and ready-made examples for a salon, fitness club, real estate, auto repair, online store and manufacturing.</p></div><span class="arr">→</span></a>
+<a class="post" href="/en/blog/kak-vybrat-crm.html"><div><h3>How to choose a CRM</h3><p>Seven questions before choosing a CRM: where leads come from, who will work in the system, what integrations you need and how much you’re ready to spend.</p></div><span class="arr">→</span></a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap foot">
+<div>© 2026 SARBONLAB (SarbonLab) · CRM implementation and automation · Almaty, Kazakhstan</div>
+<div><a href="tel:+77075213922">+7 707 521 39 22</a> · <a href="mailto:Sarbonlab@gmail.com">Sarbonlab@gmail.com</a> · <a href="https://www.instagram.com/sarbonlab/" rel="noopener" target="_blank">Instagram</a> · <a href="https://t.me/SarbonLab_channel" rel="noopener" target="_blank">Telegram</a> · <a href="/en/privacy.html">Privacy Policy</a> · <a href="/en/terms.html">Terms</a> · <a href="/en/licenzii-amocrm.html">amoCRM licenses</a> · <a href="https://www.amocrm.ru/partners/sarbonlab" rel="noopener" target="_blank">We are in the amoCRM partner directory</a></div>
+</div>
+</footer>
+<div class="mbar"><a class="btn btn-green" href="https://wa.me/77075213922?text=Hello!%20I'd%20like%20a%20free%20sales%20audit" rel="noopener" target="_blank">Free audit on WhatsApp</a></div>
+<script src="/analytics.js" defer=""></script>
+<noscript><div><img src="https://mc.yandex.ru/watch/112184697" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+<script src="/site.js?v=20261203" defer=""></script>
+</body>
+</html>
