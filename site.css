@@ -28,6 +28,10 @@ header{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff}
 .lang-sw a{font:600 12.5px/1 var(--body);color:#C9D3DA;text-decoration:none;padding:7px 9px;border-radius:999px}
 .lang-sw a:hover{color:#fff}
 .lang-sw a[aria-current]{background:#fff;color:var(--ink)}
+.cur-sel{appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.08);color:#fff;border:none;border-radius:999px;font:600 14px/1 var(--body);padding:9px 12px;cursor:pointer;text-align:center}
+.cur-sel:hover{background:rgba(255,255,255,.16)}
+.cur-sel option{color:#0B161F;background:#fff}
+.cur-note{background:var(--mint);color:var(--ink);font-size:13.5px;line-height:1.4;padding:8px 20px;text-align:center}
 /* в Unbounded нет казахских букв (ә ғ қ ң ө ұ ү һ) - на казахских страницах заголовки Montserrat */
 html[lang=kk]{--display:'Montserrat',sans-serif}
 .nav>.btn{white-space:nowrap}
@@ -284,6 +288,7 @@ footer a{color:#DCE4E9}
   .nav-links.open{display:flex}
   .burger{display:block}
   .nav>.lang-sw{margin-left:auto}
+  .nav{gap:10px}
 }
 @media (max-width:940px){
   .hero3{display:block}
