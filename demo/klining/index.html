@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Уборка квартир и офисов в Алматы</title>
+<meta name="description" content="Уборка квартир, домов и офисов в Алматы. Соберите уборку на сайте и отправьте заявку в WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --glove:#FFD11A; --ink:#10292F; --sky:#A9DAEC; --cloth:#2F6FDE; --tile:#F2F6F5; --white:#fff;
+  --muted:#4C6167; --line:rgba(16,41,47,.2); --dust:#A79C88;
+  --disp:"Dela Gothic One","Arial Black",sans-serif;
+  --text:"Commissioner",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(16px,4vw,60px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--tile);color:var(--ink);font:400 17px/1.5 var(--text);padding-bottom:62px}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cloth);outline-offset:3px}
+.wrap{padding-inline:var(--pad);max-width:1500px;margin-inline:auto}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--disp);font-weight:400;letter-spacing:-.015em}
+h2{font-size:clamp(33px,5vw,72px);line-height:1.02}
+.draft{font-size:14px;line-height:1.4;padding:9px var(--pad);background:var(--ink);color:#fff}
+.draft b{font-weight:600}
+
+.top{background:var(--glove)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.mark{font:400 21px/1 var(--disp);text-decoration:none}
+.top nav{display:none;gap:26px;font-weight:500}
+.top nav a{text-decoration:none;border-bottom:2px solid transparent;padding:4px 0}
+.top nav a:hover{border-color:var(--ink)}
+.state{font-size:14.5px;font-weight:500;text-align:right;line-height:1.25}
+.state a{display:none;font-weight:700;text-decoration:none;font-size:17px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 24px;border:0;background:var(--ink);color:#fff;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--cloth)}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+
+/* первый экран: жёлтое поле и окно */
+.hero{background:var(--glove);display:grid}
+.hero-t{padding:20px var(--pad) 28px}
+h1{font-size:clamp(41px,11.6vw,60px);line-height:.98}
+.lead{margin-top:18px;font-size:18px;line-height:1.42;max-width:31em;font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.win{position:relative;background:#fff;padding:14px 14px 0;display:flex;flex-direction:column}
+.glass{position:relative;flex:1;min-height:116vw;overflow:hidden;background:var(--sky);touch-action:pan-y;cursor:none}
+.glass>.view,.glass>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bars{position:absolute;inset:0;pointer-events:none}
+.bars::before,.bars::after{content:"";position:absolute;background:#fff}
+.bars::before{left:62%;top:0;bottom:0;width:14px}
+.bars::after{left:62%;right:0;top:30%;height:14px}
+.tool{position:absolute;left:0;top:0;width:112px;height:86px;margin:-10px 0 0 -56px;pointer-events:none;opacity:0;transition:opacity .2s}
+.tool.on{opacity:1}
+.sill{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;font-weight:600;font-size:16px;line-height:1.25}
+.sill button{border:0;background:none;padding:12px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;cursor:pointer;white-space:nowrap}
+.pc{font-variant-numeric:tabular-nums}
+
+/* собрать уборку */
+.calc{display:grid;background:#fff}
+.ctl{padding:clamp(44px,7vw,96px) var(--pad)}
+.fs{border:0;padding:0;margin:34px 0 0;min-width:0}
+.fs>legend,.lbl{font-weight:700;font-size:18px;padding:0;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;width:100%}
+.lbl output{font-variant-numeric:tabular-nums}
+.types{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink)}
+.types label{position:relative;cursor:pointer}
+.types input{position:absolute;opacity:0;inset:0}
+.types span{display:flex;flex-direction:column;justify-content:center;min-height:78px;padding:10px 14px;font-weight:600;line-height:1.2;height:100%}
+.types small{font-weight:400;font-size:14px;color:var(--muted);margin-top:3px}
+.types label:nth-child(even) span{border-left:2px solid var(--ink)}
+.types label:nth-child(n+3) span{border-top:2px solid var(--ink)}
+.types input:checked+span{background:var(--glove)}
+.types input:checked+span small{color:var(--ink)}
+.types input:focus-visible+span{outline:3px solid var(--cloth);outline-offset:-5px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;background:linear-gradient(var(--sky),var(--sky)) 0/var(--p,30%) 100% no-repeat,#DDE5E4}
+input[type=range]::-moz-range-track{height:14px;background:#DDE5E4}
+input[type=range]::-moz-range-progress{height:14px;background:var(--sky)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:42px;margin-top:-14px;background:var(--ink);border:0;border-radius:0}
+input[type=range]::-moz-range-thumb{width:26px;height:42px;background:var(--ink);border:0;border-radius:0}
+.step{display:flex;align-items:center;justify-content:space-between;gap:12px;border-block:1px solid var(--line);padding:10px 0;margin-top:26px}
+.step b{font-size:18px}
+.step div{display:flex;align-items:center}
+.step button{width:48px;height:48px;border:2px solid var(--ink);background:none;font-size:24px;line-height:1;cursor:pointer}
+.step button:hover{background:var(--glove)}
+.step output{min-width:54px;text-align:center;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.ex label{display:flex;align-items:center;gap:14px;min-height:50px;border-bottom:1px solid var(--line);cursor:pointer}
+.ex input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2px solid var(--ink);margin:0;flex:none;cursor:pointer}
+.ex input:checked{background:var(--cloth) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M4 11.5l5 5L18 6' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E") center/20px no-repeat;border-color:var(--cloth)}
+.ex em{margin-left:auto;font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet{background:var(--sky);padding:clamp(32px,5vw,72px) var(--pad) 0;display:flex;flex-direction:column}
+.kit{display:block;width:min(100%,560px);height:auto;margin:54px auto 0}
+.paper{background:#fff;padding:24px 20px 22px;position:relative;width:100%;max-width:560px;margin-inline:auto;z-index:1}
+.paper::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:conic-gradient(from -45deg at 50% 100%,#fff 90deg,transparent 0) 0 0/24px 12px repeat-x}
+.paper h3{font:400 25px/1.1 var(--disp)}
+.paper ul{list-style:none;margin:16px 0 0;padding:0}
+.paper li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line);line-height:1.35}
+.paper li b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:18px}
+.sum strong{font:400 clamp(33px,4vw,46px)/1 var(--disp);white-space:nowrap}
+.fine{font-size:14.5px;color:var(--muted);line-height:1.4;margin-top:8px}
+.when{display:grid;gap:12px;margin-top:20px}
+.when label{display:grid;gap:4px;font-size:15px;font-weight:600}
+.when input,.when select{height:50px;border:2px solid var(--ink);background:#fff;padding:0 12px;border-radius:0;width:100%;min-width:0;font-weight:400;font-size:17px}
+.paper .btn{width:100%;margin-top:16px;min-height:60px}
+
+/* план квартиры */
+.zones{padding-block:clamp(56px,8vw,120px)}
+.zones .g{display:grid;gap:26px;margin-top:28px}
+.zones p.i{margin-top:14px;max-width:36em;font-size:18px}
+.plan{width:100%;height:auto;display:block}
+.plan .r{fill:#fff;cursor:pointer;transition:fill .15s}
+.plan g[role=button]{outline:none}
+.plan g:hover .r{fill:#DDF0F7}
+.plan g[aria-pressed=true] .r{fill:var(--glove)}
+.plan g:focus-visible .r{stroke:var(--cloth);stroke-width:8}
+.plan text{font:600 21px var(--text);fill:var(--ink);pointer-events:none}
+.plan .fu{fill:none;stroke:var(--ink);stroke-width:2.5;pointer-events:none;opacity:.55}
+@media (max-width:700px){.plan text{font-size:32px}}
+.list h3{font:400 clamp(25px,3vw,38px)/1.1 var(--disp)}
+.list .t{margin-top:6px;color:var(--muted)}
+.list ul{list-style:none;margin:18px 0 0;padding:0}
+.list li{padding:12px 0 12px 38px;border-bottom:1px solid var(--line);position:relative;font-size:18px;line-height:1.35}
+.list li::before{content:"";position:absolute;left:3px;top:15px;width:18px;height:9px;border:solid var(--cloth);border-width:0 0 4px 4px;transform:rotate(-45deg)}
+.list li.no{color:#6A7C81}
+.list li.no::before{width:18px;height:0;border-width:0 0 3px 0;border-color:#94A3A6;transform:none;top:24px}
+
+/* как проходит */
+.day{background:var(--cloth);color:#fff}
+.day .wrap{padding-block:clamp(52px,7vw,104px);display:grid;gap:34px}
+.day ol{list-style:none;margin:0;padding:0}
+.day li{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:18px 0;border-top:2px solid rgba(255,255,255,.35)}
+.day time{font:400 23px/1.25 var(--disp)}
+.day h3{font-size:20px;line-height:1.25;font-weight:700}
+.day li p{margin-top:5px;font-size:17px;line-height:1.45}
+
+/* офисы */
+.biz{background:var(--ink);color:#fff}
+.biz .wrap{padding-block:clamp(52px,7vw,104px);display:grid;gap:30px}
+.biz p{font-size:18px;max-width:32em;margin-top:16px;line-height:1.5}
+.biz form{display:grid;gap:16px}
+.biz label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.biz input,.biz select{height:56px;border:0;border-bottom:2px solid #fff;background:none;color:#fff;font-size:19px;font-weight:400;padding:0;border-radius:0;width:100%}
+.biz select option{color:var(--ink)}
+.biz input::placeholder{color:rgba(255,255,255,.62)}
+.biz .btn{background:var(--glove);color:var(--ink);margin-top:8px}
+.biz .btn:hover{background:#fff}
+.biz :focus-visible{outline-color:var(--glove)}
+
+.ask{padding-block:clamp(56px,8vw,120px)}
+.ask .g{display:grid;gap:26px}
+details{border-top:2px solid var(--ink)}
+details:last-of-type{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;font-weight:700;font-size:19px;line-height:1.3;padding:18px 44px 18px 0;position:relative;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:11px;font:400 30px/1.1 var(--text)}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 40px 20px 0;max-width:40em}
+
+.end{background:var(--glove)}
+.end .wrap{padding-block:clamp(48px,7vw,96px) 26px}
+.end .big{font:400 clamp(37px,8.4vw,124px)/1 var(--disp);letter-spacing:-.02em}
+.end dl{display:grid;gap:14px 40px;margin:28px 0 0}
+.end dt{font-size:15px}.end dd{margin:0;font-size:20px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;border-top:2px solid var(--ink);margin-top:44px;padding-top:16px;font-size:15px}
+
+.bar{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1fr 1fr;background:var(--ink)}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:62px;color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.bar a:first-child{background:var(--cloth)}
+
+@media (min-width:560px){.when{grid-template-columns:1fr 1fr}.glass{min-height:78vw}.paper{padding:32px 30px 28px}}
+@media (min-width:920px){
+  body{padding-bottom:0}.bar{display:none}
+  .top nav{display:flex}.state a{display:block}
+  .hero{grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:min(760px,calc(100vh - 108px))}
+  .hero-t{padding-block:clamp(26px,3.4vw,56px) 40px;display:flex;flex-direction:column;justify-content:center}
+  .hero-t{padding-left:max(var(--pad),calc((100vw - 1500px)/2 + var(--pad)))}
+  h1{font-size:clamp(50px,6.5vw,108px)}
+  .lead{font-size:20px;margin-top:34px}.acts{margin-top:30px}
+  .win{padding:20px 20px 0}.glass{min-height:0}
+  .bars::before{width:18px}.bars::after{height:18px}
+  .calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ctl{padding-left:max(var(--pad),calc((100vw - 1500px)/2 + var(--pad)));padding-right:clamp(32px,5vw,80px)}
+  .types{grid-template-columns:1fr 1fr}
+  .ex{display:block}
+  .kit{margin-top:auto;padding-top:54px}
+  .zones .g{grid-template-columns:7fr 5fr;gap:64px;align-items:start}
+  .day .wrap{grid-template-columns:4fr 7fr;gap:64px}.day li{grid-template-columns:150px 1fr}.day time{font-size:30px}
+  .biz .wrap{grid-template-columns:1fr 1fr;gap:80px;align-items:end}
+  .ask .g{grid-template-columns:4fr 7fr;gap:64px}
+  .end dl{grid-template-columns:repeat(3,auto);justify-content:start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="draft"><b>Черновик сайта.</b> <span id="draft"></span></div>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="#top" data-name></a>
+  <nav aria-label="Разделы"><a href="#calc">Собрать уборку</a><a href="#zones">Что входит</a><a href="#biz">Офисам</a><a href="#ask">Вопросы</a></nav>
+  <div class="state"><a data-tel></a><span id="state"></span></div>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-t">
+    <h1>Отмоем так, что видно горы</h1>
+    <p class="lead">Уборка квартир, домов и офисов в Алматы. Соберите свою уборку на сайте, увидите сумму и отправите заявку в WhatsApp.</p>
+    <div class="acts"><a class="btn" href="#calc">Посчитать уборку</a><a class="btn line" data-wa="Здравствуйте! Хочу заказать уборку." href="#">Написать в WhatsApp</a></div>
+  </div>
+  <div class="win">
+    <div class="glass" id="glass">
+      <svg class="view" viewBox="0 0 900 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Вид из чистого окна: Алматы, Кок-Тобе и заснеженные горы">
+        <rect width="900" height="900" fill="#8FD0EA"/>
+        <circle cx="690" cy="150" r="58" fill="#FFE27A"/>
+        <path d="M60 178h170a28 28 0 0 0-10-54 46 46 0 0 0-86-14 34 34 0 0 0-52 20 25 25 0 0 0-22 48z" fill="#fff"/>
+        <path d="M0 470L70 380l52 34 98-148 62 74 58-46 96-130 74 104 52-40 86 122 60-60 72 84 60-62 60 70v240H0z" fill="#6C9DB8"/>
+        <path d="M220 266l62 74 24 60-36-22-22 40-30-54-46 46-20-10zM436 164l74 104 34 90-46-34-30 44-34-70-40 52-34-20 12-66zM562 228l86 122 14 44-52-30-28 26-26-70zM780 374l-34-40-38-44-30 30 32 60 26-18zM70 380l52 34-30 40-26-18-30 26z" fill="#fff"/>
+        <path d="M0 560l120-70 110 48 130-84 120 80 110-52 130 76 90-46 90 40v220H0z" fill="#417F86"/>
+        <path d="M0 640l150-50 170 40 150-20 170-70 130 44 130-10v170H0z" fill="#3B8A5E"/>
+        <g><path d="M652 548l9-250h4l9 250z" fill="#fff"/><path d="M657 420h12v26h-12zM658 366h10v22h-10zM660 322h6v18h-6z" fill="#E4483A"/><path d="M642 470h42v18h-42z" fill="#10292F"/></g>
+        <g fill="#F6E9D2"><path d="M0 660h96v240H0zM250 640h110v260H250zM520 670h120v230H520zM770 650h130v250H770z"/></g>
+        <g fill="#E88B5A"><path d="M96 700h90v200H96zM640 700h130v200H640z"/></g>
+        <g fill="#fff"><path d="M186 610h64v290h-64zM360 690h160v210H360z"/></g>
+        <g fill="#2B5A6B" id="wins"></g>
+        <g fill="#256B47"><path d="M60 900c-34-60-16-160 0-190 16 30 34 130 0 190zM330 900c-30-50-14-140 0-168 14 28 30 118 0 168zM600 900c-34-60-16-150 0-184 16 34 34 124 0 184zM850 900c-30-60-14-150 0-180 14 30 30 120 0 180z"/></g>
+        <g fill="#2F7F55"><path d="M112 900c-26-44-12-120 0-144 12 24 26 100 0 144zM470 900c-30-46-14-130 0-156 14 26 30 110 0 156zM720 900c-26-44-12-120 0-144 12 24 26 100 0 144z"/></g>
+      </svg>
+      <canvas id="dust" aria-hidden="true"></canvas>
+      <div class="bars"></div>
+      <svg class="tool" id="tool" viewBox="0 0 112 86" aria-hidden="true"><rect x="2" y="6" width="108" height="8" fill="#10292F"/><rect x="8" y="14" width="96" height="12" fill="#fff" stroke="#10292F" stroke-width="3"/><path d="M48 26h16l-3 58H51z" fill="#FFD11A" stroke="#10292F" stroke-width="3"/></svg>
+    </div>
+    <div class="sill"><span id="hint" aria-live="polite">Проведите по стеклу</span><button id="wipe" type="button">Протереть всё</button></div>
+  </div>
+</section>
+
+<section class="calc" id="calc">
+  <form class="ctl" id="form">
+    <h2>Соберите уборку</h2>
+    <fieldset class="fs"><legend>Какая уборка</legend>
+      <div class="types">
+        <label><input type="radio" name="type" value="support" checked><span>Поддерживающая<small>раз в неделю или две</small></span></label>
+        <label><input type="radio" name="type" value="general"><span>Генеральная<small>с мебелью и техникой</small></span></label>
+        <label><input type="radio" name="type" value="repair"><span>После ремонта<small>пыль, краска, клей</small></span></label>
+        <label><input type="radio" name="type" value="office"><span>Офис<small>разово или по графику</small></span></label>
+      </div>
+    </fieldset>
+    <div class="fs"><label class="lbl" for="m2"><span>Площадь</span><output id="m2o"></output></label><input type="range" id="m2" min="20" max="250" step="5" value="60"></div>
+    <div class="step"><b id="sl">Створки окон</b><div role="group" aria-labelledby="sl"><button type="button" data-s="-1" aria-label="Меньше">&minus;</button><output id="so">0</output><button type="button" data-s="1" aria-label="Больше">+</button></div></div>
+    <fieldset class="fs ex" id="ex"><legend>Добавить</legend></fieldset>
+  </form>
+  <div class="sheet"><div class="paper">
+    <h3>Ваша уборка</h3>
+    <ul id="lines"></ul>
+    <div id="money"><div class="sum"><span>Примерно</span><strong id="sum" aria-live="polite"></strong></div><p class="fine" id="note"></p></div>
+    <div class="when"><label>Когда<input type="date" id="date"></label><label>Во сколько<select id="time"><option>Утром</option><option>Днём</option><option>Вечером</option></select></label></div>
+    <button class="btn" type="button" id="send">Отправить в WhatsApp</button>
+    <p class="fine">Откроется чат с готовым текстом. Отправите сами, когда проверите.</p>
+  </div>
+  <svg class="kit" viewBox="0 0 560 250" aria-hidden="true">
+    <path d="M0 238h560v12H0z" fill="#10292F"/>
+    <path d="M60 108h150l-16 130H76z" fill="#2F6FDE"/><path d="M50 96h170v18H50z" fill="#10292F"/><path d="M58 98C62 10 208 10 212 98" fill="none" stroke="#10292F" stroke-width="7"/><path d="M72 150h126l-4 30H76z" fill="#fff"/>
+    <path d="M150 96c-8-34 10-52 34-46 20 6 34 22 30 46z" fill="#FFD11A"/><path d="M196 96c6-22 28-24 38-8 8 14 6 40-6 54-10 8-22 0-20-14z" fill="#FFD11A"/>
+    <path d="M270 122h62v116h-62z" fill="#fff"/><path d="M286 88h30v34h-30z" fill="#10292F"/><path d="M262 62h64v28h-64zM262 66h-16v12h16zM318 90h12l6 26h-12z" fill="#E4483A"/><path d="M270 156h62v44h-62z" fill="#FFD11A"/>
+    <path d="M352 150c0-18 12-26 26-26s26 8 26 26v88h-52z" fill="#3B8A5E"/><path d="M366 100h24v26h-24z" fill="#10292F"/><path d="M352 170h52v34h-52z" fill="#fff"/>
+    <path d="M428 202h104v36H428z" fill="#FFD11A"/><path d="M428 190h104v14H428z" fill="#3B8A5E"/><path d="M440 164h88v26h-88z" fill="#E4483A"/><path d="M434 150h84v14h-84z" fill="#fff"/>
+  </svg>
+</div>
+</section>
+
+<section class="zones wrap" id="zones">
+  <h2>Что входит</h2>
+  <p class="i">Нажмите на комнату. Список меняется вместе с видом уборки, который вы выбрали выше.</p>
+  <div class="g">
+    <svg class="plan" viewBox="0 0 800 560" aria-label="План помещения">
+      <g role="button" tabindex="0" data-z="room"><path class="r" d="M10 10h430v330H10z"/><path class="fu" d="M50 60h200v70H50zM50 60v-20h200v20M90 190h120v60H90zM330 60h70v220h-70zM10 90v120"/><text x="50" y="312"></text></g>
+      <g role="button" tabindex="0" data-z="kitchen"><path class="r" d="M440 10h350v270H440z"/><path class="fu" d="M470 34h290v56H470zM500 62m-14 0a14 14 0 1 0 28 0a14 14 0 1 0-28 0M545 62m-14 0a14 14 0 1 0 28 0a14 14 0 1 0-28 0M640 44h60v36h-60zM610 170m-46 0a46 46 0 1 0 92 0a46 46 0 1 0-92 0"/><text x="470" y="252"></text></g>
+      <g role="button" tabindex="0" data-z="bath"><path class="r" d="M540 280h250v270H540z"/><path class="fu" d="M570 310h190v74H570zM590 326h150v42H590zM690 430h60v44h-60zM580 420h44v60h-44z"/><text x="570" y="522"></text></g>
+      <g role="button" tabindex="0" data-z="hall"><path class="r" d="M10 340h430V280h100v270H10z"/><path class="fu" d="M50 380h150v44H50zM430 550a70 70 0 0 0-70-70v70"/><text x="50" y="522"></text></g>
+      <path d="M10 10h780v540H430M360 550H10V10M440 10v200M440 270v70H200M130 340H10M440 280h150M650 280h140M540 280v120M540 470v80" fill="none" stroke="#10292F" stroke-width="12" stroke-linecap="square"/>
+      <path d="M10 90v120M540 10h150" stroke="#A9DAEC" stroke-width="12"/>
+    </svg>
+    <div class="list" aria-live="polite"><h3 id="zn"></h3><p class="t" id="zt"></p><ul id="zl"></ul></div>
+  </div>
+</section>
+
+<section class="day"><div class="wrap">
+  <h2>Как пройдёт день уборки</h2>
+  <ol>
+    <li><time>9:00</time><div><h3>Бригада выезжает</h3><p>Пишем в WhatsApp, кто приедет и во сколько. Средства, тряпки и пылесос везём с собой.</p></div></li>
+    <li><time>10:00</time><div><h3>Обходим комнаты вместе</h3><p>Сверяем список с вашей заявкой. Если работы больше, цену называем до начала, а не после.</p></div></li>
+    <li><time>10:15</time><div><h3>Убираем</h3><p>Идём от дальней комнаты к двери. Можете уехать по делам, пришлём фото.</p></div></li>
+    <li><time>15:00</time><div><h3>Принимаете по списку</h3><p>Проходите по тем же пунктам. Что не понравилось, переделываем сразу.</p></div></li>
+    <li><time>15:20</time><div><h3>Платите</h3><p>После приёмки: переводом, картой или по счёту.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="biz" id="biz"><div class="wrap">
+  <div><h2>Офис, магазин, подъезд</h2><p>Работаем по договору и по графику: каждый день, три раза в неделю или ночью, когда никого нет. Оставьте три ответа, пришлём расчёт в WhatsApp.</p></div>
+  <form id="bf">
+    <label>Что убирать<input name="what" placeholder="Офис на 3 этаже" autocomplete="off"></label>
+    <label>Площадь, м²<input name="area" inputmode="numeric" placeholder="180" autocomplete="off"></label>
+    <label>Как часто<select name="freq"><option>Каждый день</option><option>2-3 раза в неделю</option><option>Раз в неделю</option><option>Один раз</option></select></label>
+    <button class="btn">Запросить расчёт</button>
+  </form>
+</div></section>
+
+<section class="ask wrap" id="ask"><div class="g">
+  <h2>Частые вопросы</h2>
+  <div>
+    <details open><summary>Цена изменится на месте?</summary><p>Только если площадь или объём работ другие, чем в заявке. Скажем до начала, и вы решите, продолжать или нет.</p></details>
+    <details><summary>Что с детьми и животными?</summary><p>Напишите об этом в заявке. Возьмём средства без резкого запаха и проветрим комнаты.</p></details>
+    <details><summary>А если что-то разобьёте?</summary><p>Фиксируем при вас и возмещаем. Условия будут в договоре.</p></details>
+    <details><summary>Можно только окна или только кухню?</summary><p>Да. Напишите в WhatsApp, что именно нужно, и пришлите фото.</p></details>
+  </div>
+</div></section>
+</main>
+
+<div class="end"><div class="wrap">
+  <p class="big">Когда к вам приехать?</p>
+  <div class="acts"><a class="btn" href="#calc">Посчитать уборку</a><a class="btn line" data-wa="Здравствуйте! Хочу заказать уборку." href="#">Написать в WhatsApp</a></div>
+  <dl id="dl"></dl>
+  <footer><span data-foot></span><span>Черновик подготовил <a href="https://sarbonlab.kz" target="_blank" rel="noopener">SarbonLab</a></span></footer>
+</div></div>
+<nav class="bar" aria-label="Быстрые действия"><a href="#calc">Посчитать</a><a data-wa="Здравствуйте! Хочу заказать уборку." href="#">WhatsApp</a></nav>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var C=window.SITE,$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var still=/[?&]still=1/.test(location.search)||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var nf=function(n){return String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')};
+  var tel=C.phone&&C.phone.replace(/^7(\d{3})(\d{3})(\d{2})(\d{2})$/,'+7 $1 $2-$3-$4');
+  var wa=function(t){return 'https://wa.me/'+C.phone+'?text='+encodeURIComponent(t)};
+
+  // данные компании
+  document.title=C.name+' - уборка квартир и офисов, '+C.city;
+  $$('[data-name]').forEach(function(e){e.textContent=C.name});
+  $('[data-foot]').textContent=C.name+', '+C.city;
+  $('#draft').textContent=C.draft;
+  $$('[data-wa]').forEach(function(e){e.href=wa(e.dataset.wa);e.target='_blank';e.rel='noopener'});
+  $$('[data-tel]').forEach(function(e){if(tel){e.href='tel:+'+C.phone;e.textContent=tel}else e.remove()});
+  var dl='';
+  if(tel)dl+='<div><dt>Телефон</dt><dd><a href="tel:+'+C.phone+'">'+tel+'</a></dd></div>';
+  dl+='<div><dt>Заявки принимаем</dt><dd>каждый день с '+C.open+':00 до '+C.close+':00</dd></div>';
+  if(C.instagram)dl+='<div><dt>Instagram</dt><dd><a href="https://instagram.com/'+C.instagram+'" target="_blank" rel="noopener">@'+C.instagram+'</a></dd></div>';
+  if(C.gis)dl+='<div><dt>2ГИС</dt><dd><a href="'+C.gis.url+'" target="_blank" rel="noopener">'+C.gis.rating+' из 5, отзывов: '+C.gis.reviews+'</a></dd></div>';
+  $('#dl').innerHTML=dl;
+  var h=new Date(Date.now()+5*36e5).getUTCHours();
+  $('#state').textContent=h>=C.open&&h<C.close?'На связи до '+C.close+':00':'Ответим с '+C.open+':00';
+
+  // окна домов
+  var w='';[[14,684,3,6],[110,722,3,5],[198,634,2,8],[264,664,4,7],[376,714,5,5],[536,694,4,6],[656,724,4,5],[786,674,4,7]].forEach(function(b){for(var i=0;i<b[2];i++)for(var j=0;j<b[3];j++)w+='<rect x="'+(b[0]+i*26)+'" y="'+(b[1]+j*32)+'" width="13" height="18"/>'});
+  $('#wins').innerHTML=w;
+
+  // пыльное стекло
+  var g=$('#glass'),cv=$('#dust'),x=cv.getContext('2d'),tool=$('#tool'),hint=$('#hint'),W,H,R,cells,hit,done=false,last=null,busy=0,GX=24,GY=24;
+  function rnd(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
+  function paint(){
+    var r=g.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),q=rnd(7),i;
+    W=r.width;H=r.height;R=Math.max(44,Math.min(W,H)*.105);cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+    x.globalCompositeOperation='source-over';x.fillStyle='rgba(167,156,136,.9)';x.fillRect(0,0,W,H);
+    for(i=0;i<46;i++){x.fillStyle='rgba(120,108,88,'+(.04+q()*.08)+')';x.beginPath();x.ellipse(q()*W,q()*H,40+q()*150,24+q()*80,q()*3,0,7);x.fill()}
+    for(i=0;i<W*H/260;i++){x.fillStyle=q()>.5?'rgba(84,74,58,.32)':'rgba(236,228,210,.34)';x.fillRect(q()*W,q()*H,1+q()*2,1+q()*2)}
+    for(i=0;i<16;i++){var a=q()*W,b=q()*H*.5,l=H*(.15+q()*.4);x.strokeStyle='rgba(92,80,62,.26)';x.lineWidth=2+q()*4;x.lineCap='round';x.beginPath();x.moveTo(a,b);x.lineTo(a+q()*6,b+l);x.stroke()}
+    cells=new Uint8Array(GX*GY);hit=0;done=false;last=null;
+  }
+  function pct(){return Math.min(100,Math.round(hit/(GX*GY)*100))}
+  function rub(a,b){
+    x.globalCompositeOperation='destination-out';x.lineCap='butt';x.lineJoin='round';
+    var dx=b[0]-a[0],dy=b[1]-a[1],n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/2));
+    for(var i=1;i<=n;i++){var px=a[0]+dx*i/n,py=a[1]+dy*i/n;
+      x.fillStyle='rgba(0,0,0,.55)';x.fillRect(px-R-5,py-R*.5,R*2+10,R);x.fillStyle='#000';x.fillRect(px-R,py-R*.5,R*2,R);
+      var c0=Math.max(0,Math.ceil((px-R)/W*GX-.5)),c1=Math.min(GX-1,Math.floor((px+R)/W*GX-.5)),r0=Math.max(0,Math.ceil((py-R*.5)/H*GY-.5)),r1=Math.min(GY-1,Math.floor((py+R*.5)/H*GY-.5));
+      for(var r=r0;r<=r1;r++)for(var c=c0;c<=c1;c++)if(!cells[r*GX+c]){cells[r*GX+c]=1;hit++}
+    }
+  }
+  function show(){hint.innerHTML='Чисто на <span class="pc">'+pct()+'%</span>';if(pct()>=70)finish()}
+  function finish(){
+    if(done)return;done=true;tool.classList.remove('on');
+    cv.style.transition=still?'none':'opacity .7s';cv.style.opacity=0;g.style.cursor='auto';
+    hint.textContent='Чисто. Горы на месте';$('#wipe').textContent='Запылить снова';
+  }
+  function reset(){paint();cv.style.transition='none';cv.style.opacity=1;g.style.cursor='';hint.textContent='Проведите по стеклу';$('#wipe').textContent='Протереть всё'}
+  function at(e){var r=g.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  function put(p){tool.style.transform='translate('+p[0]+'px,'+p[1]+'px)'}
+  g.addEventListener('pointerdown',function(e){busy++;last=at(e)});
+  g.addEventListener('pointermove',function(e){
+    if(done)return;busy++;var p=at(e);put(p);tool.classList.add('on');
+    if(last){rub(last,p);show()}last=p});
+  ['pointerleave','pointerup','pointercancel'].forEach(function(n){g.addEventListener(n,function(e){if(n!=='pointerup'||e.pointerType!=='mouse'){last=null;tool.classList.remove('on')}})});
+  $('#wipe').addEventListener('click',function(){busy++;done?reset():finish()});
+  // первый проход щётки показывает, что стекло можно протереть
+  function path(){return[[-R,H*.2],[W*.56,H*.2],[W*.56,H*.2+R*.95],[W*.16,H*.2+R*.95],[W*.16,H*.2+R*1.9],[W*.84,H*.2+R*1.9]]}
+  function intro(){
+    var p=path(),i,len=[0];for(i=1;i<p.length;i++)len[i]=len[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);
+    function pos(s){for(var i=1;i<p.length;i++)if(s<=len[i]){var k=(s-len[i-1])/(len[i]-len[i-1]);return[p[i-1][0]+(p[i][0]-p[i-1][0])*k,p[i-1][1]+(p[i][1]-p[i-1][1])*k]}return p[p.length-1]}
+    if(still){for(i=1;i<p.length;i++)rub(p[i-1],p[i]);put(p[p.length-1]);tool.classList.add('on');return}
+    var t0=null,mine=busy,prev=p[0],T=len[len.length-1];
+    requestAnimationFrame(function f(t){if(busy!==mine){tool.classList.remove('on');return}t0=t0||t;var k=Math.min(1,(t-t0)/2300),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,c=pos(T*e);rub(prev,c);put(c);tool.classList.add('on');prev=c;if(k<1)requestAnimationFrame(f);else setTimeout(function(){if(busy===mine)tool.classList.remove('on')},900)});
+  }
+  paint();setTimeout(intro,still?0:500);
+  new ResizeObserver(function(){var r=g.getBoundingClientRect();if(done||Math.abs(r.width-W)+Math.abs(r.height-H)<2)return;
+    busy++;paint();var p=path();for(var i=1;i<p.length;i++)rub(p[i-1],p[i]);if(still)put(p[p.length-1])}).observe(g);
+
+  // расчёт
+  var T={support:'Поддерживающая уборка',general:'Генеральная уборка',repair:'Уборка после ремонта',office:'Уборка офиса'};
+  var X={fridge:'Холодильник внутри',oven:'Духовка внутри',balcony:'Балкон или лоджия',sofa:'Химчистка дивана',iron:'Глажка, 1 час'};
+  var K=C.rates,S={type:'support',sash:0,zone:'kitchen'};
+  Object.keys(X).forEach(function(k){$('#ex').insertAdjacentHTML('beforeend','<label><input type="checkbox" value="'+k+'"><span>'+X[k]+'</span>'+(K?'<em>'+nf(K.extra[k])+' ₸</em>':'')+'</label>')});
+  if(!K)$('#money').hidden=true;$('#note').textContent=C.ratesNote||'';
+  function calc(){
+    var m=+$('#m2').value,L=[[T[S.type]+', '+m+' м²',K&&m*K.m2[S.type]]];
+    if(S.sash)L.push(['Створки окон: '+S.sash,K&&S.sash*K.sash]);
+    $$('#ex input:checked').forEach(function(e){L.push([X[e.value],K&&K.extra[e.value]])});
+    var s=L.reduce(function(a,b){return a+(b[1]||0)},0);
+    if(K&&s<K.min){L.push(['До минимального заказа',K.min-s]);s=K.min}
+    return{L:L,s:s};
+  }
+  function draw(){
+    var m=$('#m2');m.style.setProperty('--p',((m.value-m.min)/(m.max-m.min)*100)+'%');
+    $('#m2o').textContent=m.value+' м²';$('#so').textContent=S.sash;
+    var c=calc();$('#lines').innerHTML=c.L.map(function(l){return'<li><span>'+l[0]+'</span>'+(K?'<b>'+nf(l[1])+' ₸</b>':'')+'</li>'}).join('');
+    $('#sum').textContent=nf(c.s)+' ₸';zone();
+  }
+  // что моем: 1 - любая, 2 - генеральная и после ремонта, 3 - только после ремонта
+  var Z={
+    room:['Комната','Кабинеты',[['Пол: пылесос и влажная уборка',1],['Пыль со всех открытых поверхностей',1],['Зеркала и стеклянные двери',1],['Под кроватью и за мебелью',2],['Плинтусы, двери, розетки',2],['Следы краски и клея на полу',3]]],
+    kitchen:['Кухня','Кухня',[['Плита, раковина, столешница',1],['Фасады шкафов снаружи',1],['Мусор вынесем',1],['Фартук и вытяжка от жира',2],['Верх шкафов и за техникой',2],['Затирка и строительная пыль в шкафах',3]]],
+    bath:['Санузел','Санузлы',[['Унитаз, раковина, ванна или душ',1],['Зеркало и смесители без разводов',1],['Пол и коврик',1],['Плитка от налёта до потолка',2],['Швы и труднодоступные места',2],['Остатки затирки на плитке',3]]],
+    hall:['Коридор','Вход и коридор',[['Пол и входной коврик',1],['Зеркало и полки',1],['Входная дверь изнутри',1],['Шкаф снаружи до верха',2],['Выключатели и дверные ручки',2],['Наклейки и плёнка с дверей',3]]]
+  };
+  function zone(){
+    var lv={support:1,office:1,general:2,repair:3}[S.type],o=S.type==='office'?1:0,z=Z[S.zone];
+    $$('.plan g[data-z]').forEach(function(e){var n=Z[e.dataset.z][o];e.querySelector('text').textContent=n;e.setAttribute('aria-label',n);e.setAttribute('aria-pressed',e.dataset.z===S.zone)});
+    $('#zn').textContent=z[o];$('#zt').textContent=T[S.type];
+    $('#zl').innerHTML=z[2].map(function(i){var y=i[1]<=lv;return'<li'+(y?'':' class="no"')+'>'+i[0]+(y?'':i[1]===2?' - в генеральной':' - после ремонта')+'</li>'}).join('');
+  }
+  $('#form').addEventListener('submit',function(e){e.preventDefault()});
+  $('#form').addEventListener('input',function(e){if(e.target.name==='type')S.type=e.target.value;draw()});
+  $$('[data-s]').forEach(function(b){b.addEventListener('click',function(){S.sash=Math.max(0,Math.min(40,S.sash+ +b.dataset.s));draw()})});
+  $$('.plan g[data-z]').forEach(function(e){var f=function(){S.zone=e.dataset.z;zone()};e.addEventListener('click',f);e.addEventListener('keydown',function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();f()}})});
+  var tm=new Date(Date.now()+5*36e5+864e5).toISOString().slice(0,10);$('#date').value=tm;$('#date').min=new Date(Date.now()+5*36e5).toISOString().slice(0,10);
+  $('#send').addEventListener('click',function(){
+    var c=calc(),d=$('#date').value.split('-').reverse().join('.');
+    var t=['Здравствуйте! Хочу заказать уборку.'].concat(c.L.filter(function(l){return l[0].indexOf('До мин')}).map(function(l){return'- '+l[0]}));
+    if(d)t.push('Когда: '+d+', '+$('#time').value.toLowerCase());if(K)t.push('На сайте вышло примерно '+nf(c.s)+' ₸');
+    window.open(wa(t.join('\n')),'_blank','noopener')});
+  $('#bf').addEventListener('submit',function(e){e.preventDefault();var f=e.target,t=['Здравствуйте! Нужен расчёт уборки для компании.'];
+    if(f.what.value.trim())t.push('Что убирать: '+f.what.value.trim());if(f.area.value.trim())t.push('Площадь: '+f.area.value.trim()+' м²');t.push('Как часто: '+f.freq.value);
+    window.open(wa(t.join('\n')),'_blank','noopener')});
+  draw();
+})();
+</script>
+</body>
+</html>
