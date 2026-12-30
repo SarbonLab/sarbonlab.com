@@ -75,6 +75,7 @@ CRM уже есть, но не работает:
 - [amoCRM или Битрикс24: что выбрать](https://sarbonlab.kz/amocrm-ili-bitrix24.html): сравнение двух систем по пунктам от партнёра обеих, помощь с выбором на бесплатном аудите
 - [Kommo CRM setup and WhatsApp integration](https://sarbonlab.kz/kommo.html): страница на английском для зарубежных клиентов: настройка Kommo, WhatsApp, Salesbot, интеграции, лицензии по цене kommo.com
 - [Лицензии amoCRM](https://sarbonlab.kz/licenzii-amocrm.html): официальные цены в тенге, подбор тарифа, оплата по счёту, продление действующих аккаунтов (в том числе купленных у других партнёров)
+- [О нас: кто ведёт проекты, сертификаты, как работаем](https://sarbonlab.kz/o-nas.html)
 - [Контакты](https://sarbonlab.kz/contacts.html)
 
 ## Типичные задачи по отраслям
