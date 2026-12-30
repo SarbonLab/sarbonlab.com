@@ -46,8 +46,13 @@
  "telephone": "+77075213922",
  "email": "Sarbonlab@gmail.com",
  "sameAs": [
+  "https://www.amocrm.ru/partners/sarbonlab",
   "https://www.instagram.com/sarbonlab/",
-  "https://t.me/SarbonLab_channel"
+  "https://t.me/SarbonLab_channel",
+  "https://www.tiktok.com/@sarbonlab",
+  "https://www.youtube.com/channel/UCWRE-lORIWfpVOnEtKUTGSQ",
+  "https://www.facebook.com/people/SarbonLab/61595104923327/",
+  "https://www.threads.com/@sarbonlab"
  ],
  "areaServed": "Kazakhstan",
  "address": {
@@ -55,6 +60,54 @@
   "addressLocality": "Almaty",
   "addressCountry": "KZ"
  }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the best way to reach you?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "WhatsApp at +7 707 521 39 22 is our main channel. Documents and commercial proposals are easier to send to Sarbonlab@gmail.com."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What should I write in the first message?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "What your company does, how many people work in sales, where your leads come from and what gets in the way now. That is enough to arrange a free 30-minute audit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need to come to a meeting?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The audit, implementation and training are all online, so we work with companies from any city in Kazakhstan. The legal address on this page is for paperwork."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When do you hold calls?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Monday to Friday, during business hours in Almaty. We agree on the time by message."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you work under a contract?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. We sign a contract and invoice in tenge. The scope, timeline and price are fixed before we start."
+   }
+  }
+ ]
 }
 </script>
 <link rel="stylesheet" href="/site.css?v=20261213b">
@@ -126,23 +179,52 @@
 <p class="geo">Legal address: 43G Shanyrak microdistrict, Zhanaozen, Mangystau Region, 130200, Kazakhstan.</p>
 </div>
 <!-- Форма -->
-<div class="form-panel">
+<form class="form-panel" id="contact-form" action="https://wa.me/77075213922" method="get" target="_blank">
 <div class="form-top"><b>New inquiry</b>Fill in the form and WhatsApp will open with a ready-made message.</div>
 <div class="field">
 <label for="f-name">Name</label>
-<input id="f-name" type="text" autocomplete="name" placeholder="What should we call you">
+<input id="f-name" name="name" type="text" autocomplete="name" placeholder="What should we call you">
 </div>
 <div class="field">
 <label for="f-biz">What your business does</label>
-<input id="f-biz" type="text" placeholder="For example: wholesale, 5 sales reps">
+<input id="f-biz" name="business" type="text" autocomplete="organization" placeholder="For example: wholesale, 5 sales reps">
 </div>
 <div class="field">
 <label for="f-msg">Goal</label>
-<textarea id="f-msg" placeholder="What do you want to sort out: leads, CRM, WhatsApp, calls…"></textarea>
+<textarea id="f-msg" name="text" placeholder="What do you want to sort out: leads, CRM, WhatsApp, calls…"></textarea>
 </div>
-<button class="btn btn-green" id="send" type="button">Send via WhatsApp</button>
+<button class="btn btn-green" id="send" type="submit">Send via WhatsApp</button>
 <p class="form-hint">The button opens WhatsApp with a ready-made message; just tap “send”. By sending a message, you agree to our <a href="/en/privacy.html">privacy policy</a>.</p>
+</form>
 </div>
+</div>
+</section>
+<!-- FAQ -->
+<section id="faq">
+<div class="wrap">
+<div class="sec-label">Questions</div>
+<h2>FAQ</h2>
+<div class="faq">
+<details>
+<summary>What is the best way to reach you?</summary>
+<div class="a">WhatsApp at +7 707 521 39 22 is our main channel. Documents and commercial proposals are easier to send to Sarbonlab@gmail.com.</div>
+</details>
+<details>
+<summary>What should I write in the first message?</summary>
+<div class="a">What your company does, how many people work in sales, where your leads come from and what gets in the way now. That is enough to arrange a free 30-minute audit.</div>
+</details>
+<details>
+<summary>Do I need to come to a meeting?</summary>
+<div class="a">No. The audit, implementation and training are all online, so we work with companies from any city in Kazakhstan. The legal address on this page is for paperwork.</div>
+</details>
+<details>
+<summary>When do you hold calls?</summary>
+<div class="a">Monday to Friday, during business hours in Almaty. We agree on the time by message.</div>
+</details>
+<details>
+<summary>Do you work under a contract?</summary>
+<div class="a">Yes. We sign a contract and invoice in tenge. The scope, timeline and price are fixed before we start.</div>
+</details>
 </div>
 </div>
 </section>
@@ -156,7 +238,8 @@
 <div class="mbar"><a class="btn btn-green" href="https://wa.me/77075213922?text=Hello!%20I'd%20like%20a%20free%20sales%20audit" rel="noopener" target="_blank">Free audit on WhatsApp</a></div>
 <script>
 // Форма → WhatsApp с готовым сообщением
-document.getElementById('send').addEventListener('click',()=>{
+document.getElementById('contact-form').addEventListener('submit',(e)=>{
+  e.preventDefault();
   const name=document.getElementById('f-name').value.trim();
   const biz=document.getElementById('f-biz').value.trim();
   const msg=document.getElementById('f-msg').value.trim();

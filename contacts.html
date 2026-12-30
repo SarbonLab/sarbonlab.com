@@ -37,9 +37,57 @@
   "url": "https://sarbonlab.kz",
   "telephone": "+77075213922",
   "email": "Sarbonlab@gmail.com",
-  "sameAs": ["https://www.instagram.com/sarbonlab/", "https://t.me/SarbonLab_channel"],
+  "sameAs": ["https://www.amocrm.ru/partners/sarbonlab", "https://www.instagram.com/sarbonlab/", "https://t.me/SarbonLab_channel", "https://www.tiktok.com/@sarbonlab", "https://www.youtube.com/channel/UCWRE-lORIWfpVOnEtKUTGSQ", "https://www.facebook.com/people/SarbonLab/61595104923327/", "https://www.threads.com/@sarbonlab"],
   "areaServed": "Казахстан",
   "address": { "@type": "PostalAddress", "addressLocality": "Алматы", "addressCountry": "KZ" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Куда лучше написать?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "В WhatsApp на +7 707 521 39 22, это основной канал. Документы и коммерческие предложения удобнее отправить на почту Sarbonlab@gmail.com."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что написать в первом сообщении?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Чем занимается компания, сколько человек в продажах, откуда приходят заявки и что сейчас мешает. Этого хватит, чтобы договориться о бесплатном аудите на 30 минут."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Нужно ли приезжать на встречу?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Аудит, внедрение и обучение проводим онлайн, поэтому работаем с компаниями из любого города Казахстана. Юридический адрес на этой странице указан для документов."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Когда вы проводите созвоны?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "С понедельника по пятницу, в рабочее время по Алматы. Время согласуем в переписке."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Вы работаете по договору?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. Заключаем договор, счёт выставляем в тенге. Состав работ, срок и цену фиксируем до начала."
+      }
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/site.css?v=20261213b">
@@ -115,23 +163,53 @@
       </div>
 
       <!-- Форма -->
-      <div class="form-panel">
+      <form class="form-panel" id="contact-form" action="https://wa.me/77075213922" method="get" target="_blank">
         <div class="form-top"><b>Новая заявка</b>Заполните форму: откроется WhatsApp с готовым сообщением.</div>
         <div class="field">
           <label for="f-name">Имя</label>
-          <input id="f-name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
         </div>
         <div class="field">
           <label for="f-biz">Чем занимается бизнес</label>
-          <input id="f-biz" type="text" placeholder="Например: оптовая торговля, 5 менеджеров">
+          <input id="f-biz" name="business" type="text" autocomplete="organization" placeholder="Например: оптовая торговля, 5 менеджеров">
         </div>
         <div class="field">
           <label for="f-msg">Задача</label>
-          <textarea id="f-msg" placeholder="Что хотите навести в порядок: заявки, CRM, WhatsApp, звонки…"></textarea>
+          <textarea id="f-msg" name="text" placeholder="Что хотите навести в порядок: заявки, CRM, WhatsApp, звонки…"></textarea>
         </div>
-        <button class="btn btn-green" id="send" type="button">Отправить в WhatsApp</button>
+        <button class="btn btn-green" id="send" type="submit">Отправить в WhatsApp</button>
         <p class="form-hint">Кнопка откроет WhatsApp с готовым текстом — просто нажмите «отправить». Отправляя сообщение, вы соглашаетесь с <a href="/privacy.html">политикой конфиденциальности</a>.</p>
-      </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-label">Вопросы</div>
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details>
+        <summary>Куда лучше написать?</summary>
+        <div class="a">В WhatsApp на +7 707 521 39 22, это основной канал. Документы и коммерческие предложения удобнее отправить на почту Sarbonlab@gmail.com.</div>
+      </details>
+      <details>
+        <summary>Что написать в первом сообщении?</summary>
+        <div class="a">Чем занимается компания, сколько человек в продажах, откуда приходят заявки и что сейчас мешает. Этого хватит, чтобы договориться о бесплатном аудите на 30 минут.</div>
+      </details>
+      <details>
+        <summary>Нужно ли приезжать на встречу?</summary>
+        <div class="a">Нет. Аудит, внедрение и обучение проводим онлайн, поэтому работаем с компаниями из любого города Казахстана. Юридический адрес на этой странице указан для документов.</div>
+      </details>
+      <details>
+        <summary>Когда вы проводите созвоны?</summary>
+        <div class="a">С понедельника по пятницу, в рабочее время по Алматы. Время согласуем в переписке.</div>
+      </details>
+      <details>
+        <summary>Вы работаете по договору?</summary>
+        <div class="a">Да. Заключаем договор, счёт выставляем в тенге. Состав работ, срок и цену фиксируем до начала.</div>
+      </details>
     </div>
   </div>
 </section>
@@ -147,7 +225,8 @@
 <div class="mbar"><a class="btn btn-green" href="https://wa.me/77075213922?text=Здравствуйте!%20Хочу%20бесплатный%20аудит%20продаж" target="_blank" rel="noopener">Бесплатный аудит в WhatsApp</a></div>
 <script>
 // Форма → WhatsApp с готовым сообщением
-document.getElementById('send').addEventListener('click',()=>{
+document.getElementById('contact-form').addEventListener('submit',(e)=>{
+  e.preventDefault();
   const name=document.getElementById('f-name').value.trim();
   const biz=document.getElementById('f-biz').value.trim();
   const msg=document.getElementById('f-msg').value.trim();
